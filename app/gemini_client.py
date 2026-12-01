@@ -73,6 +73,30 @@ def extract_grounding_citations(response: Any, max_items: int = 5) -> list[Sourc
     return citations
 
 
+def _build_generate_config(
+    *,
+    system_prompt: str,
+    temperature: float,
+    use_search_grounding: bool,
+) -> types.GenerateContentConfig:
+    config_kwargs: dict[str, Any] = {
+        "system_instruction": system_prompt,
+        "temperature": temperature,
+    }
+    if use_search_grounding:
+        config_kwargs["tools"] = [types.Tool(google_search=types.GoogleSearch())]
+    else:
+        config_kwargs["response_mime_type"] = "application/json"
+    return types.GenerateContentConfig(**config_kwargs)
+
+
+_FALLBACK_MODELS: tuple[str, ...] = (
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash",
+)
+
+
 def generate_structured_json(
     *,
     system_prompt: str,
@@ -80,42 +104,52 @@ def generate_structured_json(
     use_search_grounding: bool = False,
     temperature: float = 0.2,
 ) -> tuple[dict[str, Any], list[SourceCitation]]:
-    """Menjalankan generasi Gemini dengan retry otomatis dan parsing JSON tervalidasi."""
+    """Menjalankan generasi Gemini dengan retry otomatis, fallback non-grounding, dan fallback model."""
     settings = get_settings()
     client = get_gemini_client()
 
-    tools = [types.Tool(google_search=types.GoogleSearch())] if use_search_grounding else None
-    config_kwargs: dict[str, Any] = {
-        "system_instruction": system_prompt,
-        "temperature": temperature,
-    }
-    if tools:
-        config_kwargs["tools"] = tools
-    else:
-        config_kwargs["response_mime_type"] = "application/json"
-
-    config = types.GenerateContentConfig(**config_kwargs)
-
+    grounding_active = use_search_grounding
+    candidate_models = [settings.gemini_model] + [
+        m for m in _FALLBACK_MODELS if m != settings.gemini_model
+    ]
+    model_idx = 0
     last_error: Exception | None = None
-    attempts = max(1, settings.gemini_max_retries + 1)
+    max_attempts = max(len(candidate_models) + 1, settings.gemini_max_retries + 2)
 
-    for attempt in range(1, attempts + 1):
+    for attempt in range(1, max_attempts + 1):
+        current_model = candidate_models[min(model_idx, len(candidate_models) - 1)]
         try:
+            config = _build_generate_config(
+                system_prompt=system_prompt,
+                temperature=temperature,
+                use_search_grounding=grounding_active,
+            )
             response = client.models.generate_content(
-                model=settings.gemini_model,
+                model=current_model,
                 contents=user_prompt,
                 config=config,
             )
             parsed = extract_json_object(response.text or "")
-            citations = extract_grounding_citations(response) if use_search_grounding else []
+            citations = extract_grounding_citations(response) if grounding_active else []
             return parsed, citations
         except Exception as exc:
             last_error = exc
+            err_msg = str(exc)
             logger.warning(
-                "Percobaan Gemini ke-%d/%d gagal: %s",
+                "Percobaan Gemini ke-%d/%d (model=%s, grounding=%s) gagal: %s",
                 attempt,
-                attempts,
+                max_attempts,
+                current_model,
+                grounding_active,
                 exc,
             )
+            if grounding_active and ("429" in err_msg or "RESOURCE_EXHAUSTED" in err_msg):
+                logger.warning("Kuota Search Grounding habis; beralih ke mode JSON standar.")
+                grounding_active = False
+            elif ("503" in err_msg or "UNAVAILABLE" in err_msg or "404" in err_msg) and (
+                model_idx + 1 < len(candidate_models)
+            ):
+                model_idx += 1
+                logger.warning("Beralih ke model cadangan: %s", candidate_models[model_idx])
 
-    raise RuntimeError(f"Layanan Gemini gagal setelah {attempts} percobaan: {last_error}")
+    raise RuntimeError(f"Layanan Gemini gagal setelah {max_attempts} percobaan: {last_error}")
