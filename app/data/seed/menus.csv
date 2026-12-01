@@ -1,0 +1,7 @@
+id,code,name,category,price,is_active
+1d2c039f-1cfb-560d-951a-1b4b7c0f2783,SF001,Adonan Bakso,produk_setengah_jadi,,True
+373e49b3-3235-5247-a5c2-920d2dacc7ee,FG001,Bakso Kecil,produk_jadi,,True
+eddb29b2-b4d5-5cd3-b3ba-8955c5195f4f,FG002,Bakso Isi Keju,produk_jadi,,True
+347e8876-bd04-5eb5-9bff-45c042bebb1d,FG003,Bakso Jamur,produk_jadi,,True
+3c23e938-8d12-5adc-b3d8-521f29334133,FG004,Bakso Urat Jumbo,produk_jadi,,True
+2b0f5384-256d-5564-a87b-f79c12b53076,FG005,Bakso Mercon Besar,produk_jadi,,True

@@ -1,0 +1,229 @@
+"""Layanan Data Science Forecasting H+1 s/d H+7 menggunakan model SARIMA/SARIMAX Safira."""
+from __future__ import annotations
+
+import logging
+from collections import defaultdict
+from datetime import date, timedelta
+from pathlib import Path
+from typing import Any, Optional
+
+import joblib
+import numpy as np
+import pandas as pd
+
+from app.config import now_wib, today_wib_str
+from app.database import save_forecast_run_and_items
+from app.schemas import (
+    ForecastDay,
+    MenuForecastItem,
+    PredictSalesResponse,
+    QuantityCol,
+    SalesForecastInput,
+)
+
+logger = logging.getLogger(__name__)
+
+APP_DIR = Path(__file__).resolve().parent
+DATA_DIR = APP_DIR / "data"
+MODELS_PATH = APP_DIR / "models" / "sarimax_models.joblib"
+MENUS_CSV = DATA_DIR / "seed" / "menus.csv"
+FALLBACK_FORECAST_CSV = DATA_DIR / "forecast_7_days.csv"
+
+
+def _load_menu_metadata(menus_csv: Path = MENUS_CSV) -> dict[str, dict[str, str]]:
+    """Memuat pemetaan nama menu -> {menu_id, menu_code} dari menus.csv."""
+    if not menus_csv.exists():
+        return {}
+    df = pd.read_csv(menus_csv)
+    mapping: dict[str, dict[str, str]] = {}
+    for _, row in df.iterrows():
+        name = str(row.get("name", "")).strip()
+        if not name:
+            continue
+        mapping[name] = {
+            "menu_id": str(row.get("id", "")).strip(),
+            "menu_code": str(row.get("code", "")).strip(),
+        }
+    return mapping
+
+
+def load_sarimax_bundle(models_path: Path = MODELS_PATH) -> dict[str, dict[str, Any]]:
+    """Memuat bundle model SARIMA/SARIMAX terlatih dari disk."""
+    if not models_path.exists():
+        raise FileNotFoundError(f"File model SARIMAX tidak ditemukan di {models_path}")
+    return joblib.load(models_path)
+
+
+def _predict_from_models(
+    bundle: dict[str, dict[str, Any]],
+    *,
+    horizon: int,
+    forecast_dates: list[date],
+    menu_meta: dict[str, dict[str, str]],
+) -> list[MenuForecastItem]:
+    items: list[MenuForecastItem] = []
+    for item_name, entry in bundle.items():
+        fitted = entry["fitted_results"]
+        model_used = str(entry.get("preferred_model", "SARIMA"))
+        avg_price = float(entry.get("avg_unit_price", 0.0) or 0.0)
+
+        forecast_res = fitted.get_forecast(steps=horizon)
+        mean_fc = np.clip(np.asarray(forecast_res.predicted_mean, dtype=float), 0.0, None)
+        conf_int = forecast_res.conf_int(alpha=0.05)
+        ci_low = np.clip(np.asarray(conf_int.iloc[:, 0], dtype=float), 0.0, None)
+        ci_high = np.clip(np.asarray(conf_int.iloc[:, 1], dtype=float), 0.0, None)
+
+        meta = menu_meta.get(item_name, {})
+        for idx, fc_date in enumerate(forecast_dates):
+            val = float(mean_fc[idx])
+            rounded = int(round(val))
+            safe_stock = int(np.ceil(val))
+            items.append(
+                MenuForecastItem(
+                    forecast_date=fc_date,
+                    menu_id=meta.get("menu_id") or None,
+                    menu_code=meta.get("menu_code") or None,
+                    item_name=item_name,
+                    model_used=model_used,
+                    forecast=round(val, 2),
+                    forecast_rounded=rounded,
+                    forecast_safe_stock=safe_stock,
+                    ci_lower=round(float(ci_low[idx]), 2),
+                    ci_upper=round(float(ci_high[idx]), 2),
+                    estimated_sales_rp=round(rounded * avg_price, 2),
+                )
+            )
+    return items
+
+
+def _predict_from_csv_fallback(
+    csv_path: Path,
+    *,
+    horizon: int,
+    forecast_dates: list[date],
+    menu_meta: dict[str, dict[str, str]],
+) -> list[MenuForecastItem]:
+    """Fallback membaca app/data/forecast_7_days.csv jika file joblib belum tersedia."""
+    df = pd.read_csv(csv_path)
+    items: list[MenuForecastItem] = []
+    for item_name, meta in menu_meta.items():
+        sub = df[df["item_name"] == item_name].sort_values("date").head(horizon)
+        if sub.empty:
+            continue
+        for idx, (_, row) in enumerate(sub.iterrows()):
+            if idx >= len(forecast_dates):
+                break
+            val = max(0.0, float(row.get("forecast", 0.0)))
+            items.append(
+                MenuForecastItem(
+                    forecast_date=forecast_dates[idx],
+                    menu_id=meta.get("menu_id") or None,
+                    menu_code=meta.get("menu_code") or None,
+                    item_name=item_name,
+                    model_used=str(row.get("model_used", "SARIMA")),
+                    forecast=round(val, 2),
+                    forecast_rounded=int(row.get("forecast_rounded", round(val))),
+                    forecast_safe_stock=int(row.get("forecast_safe_stock", np.ceil(val))),
+                    ci_lower=round(max(0.0, float(row.get("ci_lower", 0.0))), 2),
+                    ci_upper=round(max(0.0, float(row.get("ci_upper", val))), 2),
+                    estimated_sales_rp=0.0,
+                )
+            )
+    return items
+
+
+def predict_sales(
+    *,
+    horizon: int = 7,
+    start_date: Optional[date] = None,
+    save_to_db: bool = True,
+    models_path: Path = MODELS_PATH,
+) -> PredictSalesResponse:
+    """Menjalankan prediksi penjualan H+1 s/d H+7 dan menyimpannya ke Supabase."""
+    run_date_str = today_wib_str()
+    base_start = start_date or (now_wib().date() + timedelta(days=1))
+    forecast_dates = [base_start + timedelta(days=i) for i in range(horizon)]
+    menu_meta = _load_menu_metadata()
+
+    model_version = "SARIMA"
+    try:
+        bundle = load_sarimax_bundle(models_path)
+        menu_forecasts = _predict_from_models(
+            bundle,
+            horizon=horizon,
+            forecast_dates=forecast_dates,
+            menu_meta=menu_meta,
+        )
+    except Exception as exc:
+        logger.warning("Gagal memuat model joblib (%s), mencoba fallback CSV.", exc)
+        menu_forecasts = _predict_from_csv_fallback(
+            FALLBACK_FORECAST_CSV,
+            horizon=horizon,
+            forecast_dates=forecast_dates,
+            menu_meta=menu_meta,
+        )
+        model_version = "SARIMA-CSV-Fallback"
+
+    daily_rp: dict[date, float] = defaultdict(float)
+    daily_qty: dict[date, int] = defaultdict(int)
+    for item in menu_forecasts:
+        daily_rp[item.forecast_date] += item.estimated_sales_rp
+        daily_qty[item.forecast_date] += item.forecast_rounded
+
+    daily_totals = [
+        ForecastDay(
+            tanggal=d,
+            prediksi_penjualan_rp=round(daily_rp[d], 2),
+            prediksi_porsi=daily_qty[d],
+        )
+        for d in forecast_dates
+    ]
+
+    run_id: Optional[str] = None
+    saved_to_db = False
+    if save_to_db and menu_forecasts:
+        run_id, saved_to_db = save_forecast_run_and_items(
+            run_date=run_date_str,
+            horizon_days=horizon,
+            model_name=model_version,
+            menu_forecasts=[m.model_dump() for m in menu_forecasts],
+            notes=f"Prediksi {len(menu_meta)} menu aktif untuk {horizon} hari.",
+        )
+
+    return PredictSalesResponse(
+        run_id=run_id,
+        run_date=run_date_str,
+        horizon=horizon,
+        model_version=model_version,
+        daily_totals=daily_totals,
+        menu_forecasts=menu_forecasts,
+        saved_to_db=saved_to_db,
+    )
+
+
+def to_sales_forecast_input(resp: PredictSalesResponse) -> SalesForecastInput:
+    """Mengonversi PredictSalesResponse menjadi SalesForecastInput untuk Executive Summary."""
+    return SalesForecastInput(
+        forecast=resp.daily_totals,
+        catatan=f"Model {resp.model_version}, horizon {resp.horizon} hari (run_date={resp.run_date}).",
+    )
+
+
+def extract_daily_portion_map(
+    resp: PredictSalesResponse,
+    *,
+    target_date: Optional[date] = None,
+    quantity_col: QuantityCol = "forecast_rounded",
+) -> tuple[str, dict[str, float]]:
+    """Mengambil peta {item_name: porsi} untuk satu tanggal target (default H+1)."""
+    if not resp.menu_forecasts:
+        raise ValueError("Hasil forecast kosong, tidak ada porsi menu yang dapat dihitung.")
+
+    available_dates = sorted({m.forecast_date for m in resp.menu_forecasts})
+    selected = target_date if target_date in available_dates else available_dates[0]
+
+    portions: dict[str, float] = {}
+    for item in resp.menu_forecasts:
+        if item.forecast_date == selected:
+            portions[item.item_name] = float(getattr(item, quantity_col))
+    return str(selected), portions

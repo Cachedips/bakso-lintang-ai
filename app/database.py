@@ -155,3 +155,182 @@ def get_latest_executive_summary_cache(
         logger.warning("Gagal membaca cache executive_summaries: %s", exc)
 
     return None
+
+
+def save_forecast_run_and_items(
+    *,
+    run_date: str,
+    horizon_days: int,
+    model_name: str,
+    menu_forecasts: list[dict[str, Any]],
+    notes: Optional[str] = None,
+) -> tuple[Optional[str], bool]:
+    """Menyimpan metadata run ke `forecast_runs` dan detail prediksi ke `menu_forecasts`."""
+    client = get_supabase_client()
+    if client is None:
+        return None, False
+
+    run_id: Optional[str] = None
+    try:
+        run_res = (
+            client.table("forecast_runs")
+            .insert(
+                {
+                    "run_date": run_date,
+                    "horizon_days": horizon_days,
+                    "model_name": model_name,
+                    "status": "completed",
+                    "notes": notes,
+                }
+            )
+            .execute()
+        )
+        if run_res.data and isinstance(run_res.data, list):
+            raw_id = run_res.data[0].get("id")
+            if raw_id is not None:
+                run_id = str(raw_id)
+
+        rows_to_insert = []
+        for item in menu_forecasts:
+            row = {
+                "forecast_date": str(item["forecast_date"]),
+                "menu_id": item.get("menu_id"),
+                "menu_code": item.get("menu_code"),
+                "item_name": item["item_name"],
+                "model_used": item.get("model_used", model_name),
+                "forecast": item["forecast"],
+                "forecast_rounded": item["forecast_rounded"],
+                "forecast_safe_stock": item["forecast_safe_stock"],
+                "ci_lower": item["ci_lower"],
+                "ci_upper": item["ci_upper"],
+                "estimated_sales_rp": item.get("estimated_sales_rp", 0.0),
+            }
+            if run_id is not None:
+                row["forecast_run_id"] = run_id
+            rows_to_insert.append(row)
+
+        if rows_to_insert:
+            client.table("menu_forecasts").insert(rows_to_insert).execute()
+
+        return run_id, True
+    except Exception as exc:
+        logger.warning("Gagal menyimpan hasil forecast ke Supabase: %s", exc)
+        return run_id, False
+
+
+def get_latest_ingredient_stocks() -> Optional[dict[str, float]]:
+    """Membaca sisa stok bahan baku terbaru dari Supabase (`ingredient_stocks` atau `ingredients`)."""
+    client = get_supabase_client()
+    if client is None:
+        return None
+
+    # Prioritas 1: tabel `ingredient_stocks` (riwayat input stok malam)
+    try:
+        res = (
+            client.table("ingredient_stocks")
+            .select("ingredient_id, remaining_stock, stock_gram, created_at")
+            .order("created_at", desc=True)
+            .limit(100)
+            .execute()
+        )
+        if res.data:
+            stocks: dict[str, float] = {}
+            for row in res.data:
+                ing_id = row.get("ingredient_id")
+                if not ing_id or str(ing_id) in stocks:
+                    continue
+                qty = row.get("remaining_stock")
+                if qty is None:
+                    qty = row.get("stock_gram")
+                if qty is not None:
+                    stocks[str(ing_id)] = max(0.0, float(qty))
+            if stocks:
+                return stocks
+    except Exception as exc:
+        logger.debug("Tabel ingredient_stocks belum terbaca (%s), mencoba tabel ingredients.", exc)
+
+    # Prioritas 2: kolom stok langsung di tabel `ingredients`
+    try:
+        res = (
+            client.table("ingredients")
+            .select("id, current_stock")
+            .limit(100)
+            .execute()
+        )
+        if res.data:
+            stocks = {
+                str(row["id"]): max(0.0, float(row["current_stock"]))
+                for row in res.data
+                if row.get("id") and row.get("current_stock") is not None
+            }
+            if stocks:
+                return stocks
+    except Exception as exc:
+        logger.warning("Gagal membaca stok bahan baku dari Supabase: %s", exc)
+
+    return None
+
+
+def save_purchase_list_and_items(
+    *,
+    target_date: str,
+    bom_result: dict[str, Any],
+) -> tuple[Optional[str], bool]:
+    """Menyimpan header ke `purchase_lists` dan rincian bahan ke `purchase_list_items`."""
+    client = get_supabase_client()
+    if client is None:
+        return None, False
+
+    purchase_list_id: Optional[str] = None
+    params = bom_result.get("parameters", {})
+    summary = bom_result.get("summary", {})
+    try:
+        header_res = (
+            client.table("purchase_lists")
+            .insert(
+                {
+                    "purchase_date": target_date,
+                    "status": bom_result.get("status", "draft"),
+                    "ssot_version": bom_result.get("ssot_version", "v3.0"),
+                    "stock_mode": params.get("stock_mode", "opsi_a_fallback"),
+                    "demand_factor": params.get("demand_factor_applied", 1.0),
+                    "total_ingredients": summary.get("total_ingredients", 0),
+                    "items_to_buy": summary.get("items_to_buy", 0),
+                    "total_estimated_cost": summary.get("total_estimasi_biaya", 0.0),
+                }
+            )
+            .execute()
+        )
+        if header_res.data and isinstance(header_res.data, list):
+            raw_id = header_res.data[0].get("id")
+            if raw_id is not None:
+                purchase_list_id = str(raw_id)
+
+        item_rows = []
+        for item in bom_result.get("items", []):
+            row = {
+                "ingredient_id": item["ingredient_id"],
+                "ingredient_code": item["ingredient_code"],
+                "ingredient_name": item["name"],
+                "base_unit": item["base_unit"],
+                "gross_needed": item["kebutuhan_kotor"],
+                "min_stock_gram": item["min_stock_gram"],
+                "remaining_stock": item["sisa_stok"],
+                "net_needed": item["kebutuhan_netto"],
+                "purchase_qty": item["jumlah_pembelian"],
+                "purchase_unit": item["purchase_unit"],
+                "total_received": item["total_diterima"],
+                "estimated_price": item["estimated_price"],
+                "estimated_cost": item["estimasi_biaya"],
+            }
+            if purchase_list_id is not None:
+                row["purchase_list_id"] = purchase_list_id
+            item_rows.append(row)
+
+        if item_rows:
+            client.table("purchase_list_items").insert(item_rows).execute()
+
+        return purchase_list_id, True
+    except Exception as exc:
+        logger.warning("Gagal menyimpan purchase_lists ke Supabase: %s", exc)
+        return purchase_list_id, False

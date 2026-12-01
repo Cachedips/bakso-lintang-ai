@@ -3,17 +3,28 @@ from __future__ import annotations
 
 import asyncio
 import logging
+from datetime import date
 from typing import Optional
 
-from fastapi import Depends, FastAPI, Header, HTTPException, Query, status
+from fastapi import Body, Depends, FastAPI, Header, HTTPException, Query, status
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.bom_service import calculate_bom
 from app.config import get_settings, today_wib_str
+from app.forecast_service import (
+    extract_daily_portion_map,
+    predict_sales,
+    to_sales_forecast_input,
+)
 from app.price_service import fetch_commodity_prices
 from app.schemas import (
+    BOMCalculationResponse,
+    CalculateBOMRequest,
     ExecutiveSummary,
     PipelineRequest,
     PipelineResponse,
+    PredictSalesRequest,
+    PredictSalesResponse,
     PriceReport,
     SummaryRequest,
     TrendReport,
@@ -105,30 +116,96 @@ def endpoint_executive_summary(payload: SummaryRequest) -> ExecutiveSummary:
 
 
 @app.post(
+    "/api/v1/ai/predict-sales",
+    response_model=PredictSalesResponse,
+    tags=["DS & BOM Pipeline"],
+    dependencies=[Depends(verify_api_key)],
+)
+def endpoint_predict_sales(
+    payload: Optional[PredictSalesRequest] = Body(default=None),
+) -> PredictSalesResponse:
+    """Prediksi penjualan H+1 s/d H+7 menggunakan model SARIMA/SARIMAX dan simpan ke Supabase."""
+    req = payload or PredictSalesRequest()
+    return predict_sales(
+        horizon=req.horizon,
+        start_date=req.start_date,
+        save_to_db=req.save_to_db,
+    )
+
+
+@app.post(
+    "/api/v1/ai/calculate-bom",
+    response_model=BOMCalculationResponse,
+    tags=["DS & BOM Pipeline"],
+    dependencies=[Depends(verify_api_key)],
+)
+def endpoint_calculate_bom(
+    payload: Optional[CalculateBOMRequest] = Body(default=None),
+) -> BOMCalculationResponse:
+    """Hitung kebutuhan bahan baku (BOM SSoT v3.0) dari prediksi + stok Supabase."""
+    req = payload or CalculateBOMRequest()
+    return calculate_bom(
+        prediksi_porsi=req.prediksi_porsi,
+        sisa_stok=req.sisa_stok,
+        target_date=req.target_date,
+        quantity_col=req.quantity_col,
+        demand_factor=req.demand_factor,
+        waste_pct=req.waste_pct,
+        save_to_db=req.save_to_db,
+    )
+
+
+@app.post(
     "/api/v1/ai/run-nightly",
     response_model=PipelineResponse,
     tags=["Nightly Pipeline"],
     dependencies=[Depends(verify_api_key)],
 )
 async def endpoint_run_nightly(
-    payload: PipelineRequest,
+    payload: Optional[PipelineRequest] = Body(default=None),
     wilayah: Optional[str] = Query(default=None, description="Wilayah target, default Jawa Timur"),
 ) -> PipelineResponse:
-    """Orkestrasi Nightly Pipeline (22.30 WIB): jalankan Fitur 1 & 2 paralel lalu Fitur 3."""
+    """Orkestrasi Nightly Pipeline: Predict Sales -> Calculate BOM -> Commodity Prices -> Culinary Trends -> Executive Summary."""
+    req = payload or PipelineRequest()
     errors: list[str] = []
 
-    price_task = asyncio.to_thread(fetch_commodity_prices, wilayah)
-    trend_task = asyncio.to_thread(fetch_culinary_trends, wilayah)
-    price_report, trend_report = await asyncio.gather(price_task, trend_task)
+    # 1. Predict Sales (H+1 s/d H+7)
+    forecast_resp = await asyncio.to_thread(
+        predict_sales,
+        horizon=req.horizon,
+        save_to_db=req.save_to_db,
+    )
+    if req.save_to_db and not forecast_resp.saved_to_db:
+        errors.append("Hasil prediksi penjualan tidak tersimpan ke Supabase.")
 
+    # 2. Calculate BOM (mengambil porsi H+1 dari hasil Predict Sales)
+    target_date_str, portions = extract_daily_portion_map(forecast_resp)
+    bom_resp = await asyncio.to_thread(
+        calculate_bom,
+        prediksi_porsi=portions,
+        target_date=date.fromisoformat(target_date_str),
+        demand_factor=req.demand_factor,
+        waste_pct=req.waste_pct,
+        save_to_db=req.save_to_db,
+    )
+    if req.save_to_db and not bom_resp.saved_to_db:
+        errors.append("Daftar belanja BOM tidak tersimpan ke Supabase.")
+
+    # 3. Commodity Prices
+    price_report = await asyncio.to_thread(fetch_commodity_prices, wilayah)
     if price_report.is_offline_cache:
         errors.append("Fitur harga komoditas berjalan menggunakan fallback Offline Data.")
+
+    # 4. Culinary Trends
+    trend_report = await asyncio.to_thread(fetch_culinary_trends, wilayah)
     if trend_report.is_offline_cache:
         errors.append("Fitur tren kuliner berjalan menggunakan fallback Offline Data.")
 
+    # 5. Executive Summary
+    forecast_input = req.forecast or to_sales_forecast_input(forecast_resp)
     summary = await asyncio.to_thread(
         build_executive_summary,
-        forecast=payload.forecast,
+        forecast=forecast_input,
         harga=price_report,
         tren=trend_report,
         auto_fetch_missing=False,
@@ -144,6 +221,8 @@ async def endpoint_run_nightly(
 
     return PipelineResponse(
         status_data=overall_status,
+        forecast=forecast_resp,
+        bom=bom_resp,
         harga=price_report,
         tren=trend_report,
         ringkasan=summary,

@@ -277,6 +277,83 @@ class ExecutiveSummary(BaseModel):
 
 
 # --------------------------------------------------------------------------- #
+# Data Science Forecast (Safira) & BOM Engine (Aftita)
+# --------------------------------------------------------------------------- #
+QuantityCol = Literal["forecast_rounded", "forecast_safe_stock", "forecast"]
+
+
+class MenuForecastItem(BaseModel):
+    forecast_date: date
+    menu_id: Optional[str] = None
+    menu_code: Optional[str] = None
+    item_name: str
+    model_used: str = "SARIMA"
+    forecast: float = Field(ge=0)
+    forecast_rounded: int = Field(ge=0)
+    forecast_safe_stock: int = Field(ge=0)
+    ci_lower: float = Field(ge=0)
+    ci_upper: float = Field(ge=0)
+    estimated_sales_rp: float = Field(default=0.0, ge=0)
+
+
+class PredictSalesRequest(BaseModel):
+    horizon: int = Field(default=7, ge=1, le=14)
+    start_date: Optional[date] = None
+    save_to_db: bool = True
+
+
+class PredictSalesResponse(BaseModel):
+    run_id: Optional[str] = None
+    run_date: str
+    horizon: int = 7
+    model_version: str = "SARIMA"
+    daily_totals: list[ForecastDay] = Field(default_factory=list)
+    menu_forecasts: list[MenuForecastItem] = Field(default_factory=list)
+    saved_to_db: bool = False
+    generated_at: datetime = Field(default_factory=_utcnow)
+
+
+class BOMItemOutput(BaseModel):
+    ingredient_code: str
+    ingredient_id: str
+    name: str
+    base_unit: str
+    kebutuhan_kotor: float
+    min_stock_gram: float
+    total_target_stok: float
+    sisa_stok: float
+    kebutuhan_netto: float
+    jumlah_pembelian: int
+    purchase_unit: str
+    conversion_factor: float
+    total_diterima: float
+    estimated_price: Optional[float] = None
+    estimasi_biaya: float
+
+
+class CalculateBOMRequest(BaseModel):
+    prediksi_porsi: Optional[dict[str, float]] = None
+    sisa_stok: Optional[dict[str, Optional[float]]] = None
+    target_date: Optional[date] = None
+    quantity_col: QuantityCol = "forecast_rounded"
+    demand_factor: float = Field(default=1.0, ge=0.0, le=2.0)
+    waste_pct: float = Field(default=0.0, ge=0.0, le=1.0)
+    save_to_db: bool = True
+
+
+class BOMCalculationResponse(BaseModel):
+    purchase_list_id: Optional[str] = None
+    target_date: str
+    status: str = "draft"
+    ssot_version: str = "v3.0"
+    parameters: dict[str, Any]
+    summary: dict[str, Any]
+    items: list[BOMItemOutput]
+    saved_to_db: bool = False
+    generated_at: datetime = Field(default_factory=_utcnow)
+
+
+# --------------------------------------------------------------------------- #
 # Request/Response API
 # --------------------------------------------------------------------------- #
 class SummaryRequest(BaseModel):
@@ -286,11 +363,17 @@ class SummaryRequest(BaseModel):
 
 
 class PipelineRequest(BaseModel):
-    forecast: SalesForecastInput
+    forecast: Optional[SalesForecastInput] = None
+    horizon: int = Field(default=7, ge=1, le=14)
+    demand_factor: float = Field(default=1.0, ge=0.0, le=2.0)
+    waste_pct: float = Field(default=0.0, ge=0.0, le=1.0)
+    save_to_db: bool = True
 
 
 class PipelineResponse(BaseModel):
     status_data: StatusData
+    forecast: Optional[PredictSalesResponse] = None
+    bom: Optional[BOMCalculationResponse] = None
     harga: Optional[PriceReport] = None
     tren: Optional[TrendReport] = None
     ringkasan: Optional[ExecutiveSummary] = None
