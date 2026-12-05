@@ -1,0 +1,70 @@
+item_name,pool_tier,is_inactive,model_used,weekly_forecast_mean_raw,weekly_forecast_ceil,weekly_p80_raw,weekly_p80_ceil,weekly_p90_raw,weekly_p90_ceil,hist_last4w_weekly_avg,hist_jansep_baseline,diff_vs_last4w,diff_vs_jansep
+Bakso Kecil,High Demand,False,SARIMAX,349.55,350,391.31,392,421.71,422,329.0,360.18,20.55,-10.62
+Mie Kuning/Putih,High Demand,False,SARIMAX,203.4,204,228.31,229,246.45,247,180.5,214.85,22.9,-11.44
+Es Teh/Lemontea Refill,High Demand,False,SARIMAX,163.21,164,186.73,187,203.85,204,141.75,202.87,21.46,-39.67
+Tahu,High Demand,False,SARIMAX,126.83,127,143.94,144,156.41,157,114.0,147.64,12.83,-20.81
+Bakso Urat Kecil,High Demand,False,SARIMAX,127.33,128,143.32,144,154.96,155,108.75,137.92,18.58,-10.59
+Mie Ayam,High Demand,False,SARIMAX,121.77,122,137.03,138,148.14,149,133.5,131.63,-11.73,-9.86
+Somay,High Demand,False,SARIMAX,109.32,110,124.56,125,135.65,136,100.75,131.41,8.57,-22.08
+Bakso Isi Keju,High Demand,False,SARIMAX,120.18,121,134.57,135,145.04,146,118.75,124.09,1.43,-3.91
+Goreng Panjang,High Demand,False,SARIMAX,87.75,88,97.82,98,105.15,106,77.75,86.86,10.0,0.89
+Kemasan,High Demand,False,SARIMAX,47.42,48,57.16,58,64.25,65,50.75,84.0,-3.33,-36.58
+Bakso Goreng,High Demand,False,SARIMAX,74.22,75,83.73,84,90.65,91,66.5,81.98,7.72,-7.76
+Bakso Jamur,High Demand,False,SARIMAX,74.76,75,84.22,85,91.11,92,72.25,81.6,2.51,-6.84
+Goreng Kembang,High Demand,False,SARIMAX,74.04,75,83.36,84,90.14,91,71.75,80.34,2.29,-6.29
+Isi Telor Puyuh,High Demand,False,SARIMAX,64.05,65,72.27,73,78.26,79,60.0,70.93,4.05,-6.88
+Bakso Urat Jumbo,Medium Demand,False,SARIMAX,79.66,80,89.94,90,96.57,97,76.0,65.57,3.66,14.1
+Tahu Putih,Medium Demand,False,SARIMAX,54.05,55,62.8,63,68.45,69,44.25,55.83,9.8,-1.78
+Bakso Jumbo Merekah,Medium Demand,False,SARIMAX,23.08,24,31.33,32,36.66,37,17.5,52.66,5.58,-29.59
+Goreng Isi Ayam,Medium Demand,False,SARIMAX,45.87,46,53.51,54,58.44,59,37.25,48.75,8.62,-2.88
+Air Mineral,Medium Demand,False,SARIMAX,47.72,48,55.34,56,60.25,61,42.25,48.6,5.47,-0.88
+Bakso Pedas,Intermittent Active,False,Croston SBA,0.0,0,35.15,36,91.61,92,0.0,47.88,0.0,-47.88
+Lontong,Medium Demand,False,SARIMAX,37.15,38,43.66,44,47.86,48,35.25,41.52,1.9,-4.37
+Pangsit Mie,Medium Demand,False,SARIMAX,32.23,33,38.61,39,42.73,43,29.0,40.71,3.23,-8.49
+Bakso Mercon Besar,Intermittent Active,False,Croston SBA,31.6,32,51.74,52,84.07,85,31.75,27.42,-0.15,4.18
+Es Teler Regular,Intermittent Active,False,Croston SBA,62.64,63,75.9,76,97.19,98,92.5,18.06,-29.86,44.58
+Halus Special,Intermittent Active,False,Croston SBA,0.65,1,13.6,14,34.4,35,0.0,17.64,0.65,-16.99
+Bakso Telur Asin,Medium Demand,False,SARIMAX,15.24,16,17.97,18,19.73,20,13.75,17.4,1.49,-2.16
+Es Jeruk,Medium Demand,False,SARIMAX,15.41,16,18.06,19,19.77,20,14.0,16.9,1.41,-1.49
+Isi Telor Ayam,Medium Demand,False,SARIMAX,11.54,12,13.85,14,15.33,16,12.0,14.69,-0.46,-3.15
+Mie Gebres,Medium Demand,False,SARIMAX,16.04,17,18.29,19,19.73,20,14.25,14.31,1.79,1.73
+Miki Miki Stik,Intermittent Active,False,Croston SBA,10.93,11,20.49,21,35.84,36,10.25,13.02,0.68,-2.09
+Teh Hangat,Intermittent Active,False,Croston SBA,12.59,13,21.43,22,35.63,36,11.25,12.04,1.34,0.55
+Sweet Corn,Intermittent Active,False,Croston SBA,15.03,16,23.33,24,36.65,37,17.25,11.3,-2.22,3.73
+Jeruk Hangat,Intermittent Active,False,Croston SBA,8.11,9,14.38,15,24.45,25,8.25,8.54,-0.14,-0.43
+Choco Malt,Intermittent Active,False,Croston SBA,0.12,1,5.63,6,14.47,15,0.0,7.5,0.12,-7.38
+Miki Double Choco,Intermittent Active,False,Croston SBA,5.16,6,10.26,11,18.45,19,5.25,6.95,-0.09,-1.79
+Kuah Pedas,Inactive,True,Inactive (>=180d Zero),0.0,0,0.0,0,0.0,0,0.0,6.37,0.0,-6.37
+Coffee Crispy,Intermittent Active,False,Croston SBA,7.87,8,12.5,13,19.94,20,8.25,6.31,-0.38,1.55
+Urat Merekah,Intermittent Active,False,Croston SBA,0.0,0,4.5,5,11.72,12,0.0,6.13,0.0,-6.13
+Tetelan,Intermittent Active,False,Croston SBA,8.84,9,12.93,13,19.5,20,9.25,5.57,-0.41,3.27
+Strawbery Crispy,Intermittent Active,False,Croston SBA,8.1,9,12.11,13,18.56,19,9.0,5.46,-0.9,2.64
+Bakso Jagung,Intermittent Active,False,Croston SBA,0.0,1,3.04,4,7.91,8,0.0,4.14,0.0,-4.13
+Bakso Kotak,Intermittent Active,False,Croston SBA,4.23,5,7.17,8,11.89,12,23.0,4.0,-18.77,0.23
+Sundae Coklat,Intermittent Active,False,Croston SBA,5.45,6,8.37,9,13.06,14,8.0,3.98,-2.55,1.48
+Nanas Stik,Intermittent Active,False,Croston SBA,4.23,5,6.82,7,10.98,11,4.25,3.53,-0.02,0.71
+Es Teler Large,Intermittent Active,False,Croston SBA,6.55,7,9.1,10,13.2,14,19.75,3.47,-13.2,3.08
+Bakso Bulan Gemoy,Intermittent Active,False,Croston SBA,0.0,0,2.32,3,6.06,7,0.0,3.17,0.0,-3.17
+Teh Botol,Intermittent Active,False,Croston SBA,1.94,2,4.12,5,7.63,8,1.75,2.97,0.19,-1.03
+Teh Hangat Tawar,Intermittent Active,False,Croston SBA,0.32,1,2.5,3,6.01,7,0.25,2.97,0.07,-2.65
+Semangka Stik,Intermittent Active,False,Croston SBA,0.81,1,2.9,3,6.25,7,2.25,2.84,-1.44,-2.02
+Es Teh Tawar,Intermittent Active,False,Croston SBA,2.41,3,4.22,5,7.13,8,2.5,2.47,-0.09,-0.06
+Mie Spicy Barbeque,Intermittent Active,False,Croston SBA,1.33,2,3.12,4,6.0,6,1.0,2.44,0.33,-1.11
+Chocolate Crispy,Intermittent Active,False,Croston SBA,1.3,2,2.95,3,5.61,6,3.75,2.25,-2.45,-0.95
+Mie Barbeque,Intermittent Active,False,Croston SBA,0.51,1,1.97,2,4.32,5,0.25,1.99,0.26,-1.47
+Mie Blackpepper,Intermittent Active,False,Croston SBA,1.12,2,2.54,3,4.82,5,1.5,1.94,-0.38,-0.82
+Fruizzy Grape,Intermittent Active,False,Croston SBA,0.0,0,1.01,2,2.64,3,0.0,1.38,0.0,-1.38
+Mochi Coklat,Intermittent Active,False,Croston SBA,0.91,1,1.76,2,3.14,4,0.5,1.17,0.41,-0.26
+Sundae Strawberry,Intermittent Active,False,Croston SBA,0.0,0,0.86,1,2.23,3,0.0,1.17,0.0,-1.17
+Jeruk Stik,Intermittent Active,False,Croston SBA,0.0,0,0.73,1,1.91,2,0.0,0.98,0.0,-0.98
+Taro Crispy,Intermittent Active,False,Croston SBA,0.0,1,0.74,1,1.91,2,0.0,0.88,0.0,-0.87
+Merapi Beranak,Inactive,True,Inactive (>=180d Zero),0.0,0,0.0,0,0.0,0,0.0,0.82,0.0,-0.82
+Air Putih,Intermittent Active,False,Croston SBA,0.79,1,1.52,2,2.7,3,1.5,0.64,-0.71,0.15
+Mochi Vanila,Intermittent Active,False,Croston SBA,0.32,1,1.05,2,2.23,3,0.75,0.61,-0.43,-0.29
+Bingo Cone,Intermittent Active,False,Croston SBA,0.0,1,0.74,1,1.92,2,0.0,0.58,0.0,-0.58
+Choco Melt,Intermittent Active,False,Croston SBA,0.39,1,1.12,2,2.3,3,0.0,0.58,0.39,-0.19
+Crispy Balls,Inactive,True,Inactive (>=180d Zero),0.0,0,0.0,0,0.0,0,0.0,0.5,0.0,-0.5
+Bakso Beranak,Inactive,True,Inactive (>=180d Zero),0.0,0,0.0,0,0.0,0,0.0,0.37,0.0,-0.37
+Markisa Stik,Intermittent Active,False,Croston SBA,0.04,1,0.78,1,1.96,2,0.25,0.05,-0.21,-0.01
+Ceker,Inactive,True,Inactive (>=180d Zero),0.0,0,0.0,0,0.0,0,0.0,0.05,0.0,-0.05
+Mie Teriyaki,Inactive,True,Inactive (>=180d Zero),0.0,0,0.0,0,0.0,0,0.0,0.03,0.0,-0.03

@@ -1,0 +1,70 @@
+item_name,category,demand_tier,sbc_class,eval_scope,mean_daily_qty,zero_pct,sarima_order,sarima_seasonal,sarima_converged,sarimax_order,sarimax_seasonal,sarimax_converged,operational_model
+Bakso Kecil,Bakso,High Demand,Smooth,Smooth/Erratic,51.43,0.38,"(1, 0, 1)","(0, 1, 1, 7)",True,"(1, 0, 1)","(0, 0, 0, 7)",True,SARIMAX
+Mie Kuning/Putih,Bakso,High Demand,Smooth,Smooth/Erratic,30.68,0.0,"(1, 0, 1)","(0, 1, 1, 7)",True,"(1, 0, 1)","(0, 0, 0, 7)",True,SARIMAX
+Es Teh/Lemontea Refill,Minuman,High Demand,Smooth,Smooth/Erratic,28.98,0.0,"(1, 0, 1)","(0, 1, 1, 7)",True,"(1, 0, 1)","(0, 0, 0, 7)",True,SARIMAX
+Tahu,Bakso,High Demand,Smooth,Smooth/Erratic,21.09,0.38,"(1, 0, 1)","(0, 1, 1, 7)",True,"(1, 0, 1)","(0, 0, 0, 7)",True,SARIMAX
+Bakso Urat Kecil,Bakso,High Demand,Smooth,Smooth/Erratic,19.7,0.0,"(1, 0, 1)","(0, 1, 1, 7)",True,"(1, 0, 1)","(0, 0, 0, 7)",True,SARIMAX
+Mie Ayam,Mie,High Demand,Smooth,Smooth/Erratic,18.8,2.65,"(1, 0, 1)","(0, 1, 1, 7)",True,"(1, 0, 1)","(0, 0, 0, 7)",True,SARIMAX
+Somay,Bakso,High Demand,Smooth,Smooth/Erratic,18.77,1.14,"(1, 0, 1)","(0, 1, 1, 7)",True,"(1, 0, 1)","(0, 0, 0, 7)",True,SARIMAX
+Bakso Isi Keju,Bakso,High Demand,Smooth,Smooth/Erratic,17.72,0.0,"(1, 0, 1)","(0, 1, 1, 7)",True,"(1, 0, 1)","(0, 0, 0, 7)",True,SARIMAX
+Goreng Panjang,Gorengan,High Demand,Smooth,Smooth/Erratic,12.41,1.52,"(1, 0, 1)","(0, 1, 1, 7)",True,"(1, 0, 1)","(0, 0, 0, 7)",True,SARIMAX
+Kemasan,Tambahan,High Demand,Smooth,Smooth/Erratic,12.0,1.14,"(1, 0, 1)","(0, 1, 1, 7)",True,"(1, 0, 1)","(0, 0, 0, 7)",True,SARIMAX
+Bakso Goreng,Gorengan,High Demand,Smooth,Smooth/Erratic,11.71,6.82,"(1, 0, 1)","(0, 1, 1, 7)",True,"(1, 0, 1)","(0, 0, 0, 7)",True,SARIMAX
+Bakso Jamur,Bakso,High Demand,Smooth,Smooth/Erratic,11.66,0.38,"(1, 0, 1)","(0, 1, 1, 7)",True,"(1, 0, 1)","(0, 0, 0, 7)",True,SARIMAX
+Goreng Kembang,Gorengan,High Demand,Smooth,Smooth/Erratic,11.47,3.41,"(1, 0, 1)","(0, 1, 1, 7)",True,"(1, 0, 1)","(0, 0, 0, 7)",True,SARIMAX
+Isi Telor Puyuh,Bakso,High Demand,Smooth,Smooth/Erratic,10.13,0.0,"(1, 0, 1)","(0, 1, 1, 7)",True,"(1, 0, 1)","(0, 0, 0, 7)",True,SARIMAX
+Bakso Urat Jumbo,Bakso,Medium Demand,Smooth,Smooth/Erratic,9.36,1.89,"(1, 0, 1)","(0, 1, 1, 7)",True,"(1, 0, 1)","(0, 0, 0, 7)",True,SARIMAX
+Tahu Putih,Bakso,Medium Demand,Smooth,Smooth/Erratic,7.97,10.61,"(1, 0, 1)","(0, 1, 1, 7)",True,"(1, 0, 1)","(0, 0, 0, 7)",True,SARIMAX
+Bakso Jumbo Merekah,Bakso,Medium Demand,Erratic,Smooth/Erratic,7.52,8.71,"(1, 0, 1)","(0, 1, 1, 7)",True,"(1, 0, 1)","(0, 0, 0, 7)",True,SARIMAX
+Goreng Isi Ayam,Gorengan,Medium Demand,Smooth,Smooth/Erratic,6.96,4.92,"(1, 0, 1)","(0, 1, 1, 7)",True,"(1, 0, 1)","(0, 0, 0, 7)",True,SARIMAX
+Air Mineral,Minuman,Medium Demand,Smooth,Smooth/Erratic,6.94,0.76,"(1, 0, 1)","(0, 1, 1, 7)",True,"(1, 0, 1)","(0, 0, 0, 7)",True,SARIMAX
+Bakso Pedas,Bakso,Medium Demand,Intermittent,Intermittent/Lumpy,6.84,67.8,N/A,N/A,,N/A,N/A,,Croston SBA
+Lontong,Tambahan,Medium Demand,Smooth,Smooth/Erratic,5.93,3.41,"(1, 0, 1)","(0, 1, 1, 7)",True,"(1, 0, 1)","(0, 0, 0, 7)",True,SARIMAX
+Pangsit Mie,Mie,Medium Demand,Smooth,Smooth/Erratic,5.81,6.44,"(1, 0, 1)","(0, 1, 1, 7)",True,"(1, 0, 1)","(0, 0, 0, 7)",True,SARIMAX
+Bakso Mercon Besar,Bakso,Medium Demand,Intermittent,Intermittent/Lumpy,3.92,38.26,N/A,N/A,,N/A,N/A,,Croston SBA
+Es Teler Regular,Minuman,Medium Demand,Intermittent,Intermittent/Lumpy,2.58,78.41,N/A,N/A,,N/A,N/A,,Croston SBA
+Halus Special,Bakso,Medium Demand,Lumpy,Intermittent/Lumpy,2.52,53.79,N/A,N/A,,N/A,N/A,,Croston SBA
+Bakso Telur Asin,Bakso,Medium Demand,Smooth,Smooth/Erratic,2.48,12.12,"(1, 0, 1)","(0, 1, 1, 7)",True,"(1, 0, 1)","(0, 0, 0, 7)",True,SARIMAX
+Es Jeruk,Minuman,Medium Demand,Smooth,Smooth/Erratic,2.41,14.39,"(1, 0, 1)","(0, 1, 1, 7)",True,"(1, 0, 1)","(0, 0, 0, 7)",True,SARIMAX
+Isi Telor Ayam,Bakso,Medium Demand,Smooth,Smooth/Erratic,2.1,15.91,"(1, 0, 1)","(0, 1, 1, 7)",True,"(1, 0, 1)","(0, 0, 0, 7)",True,SARIMAX
+Mie Gebres,Mie,Medium Demand,Erratic,Smooth/Erratic,2.05,23.48,"(1, 0, 1)","(0, 1, 1, 7)",True,"(1, 0, 1)","(0, 0, 0, 7)",True,SARIMAX
+Miki Miki Stik,Ice Cream Aice,Medium Demand,Lumpy,Intermittent/Lumpy,1.86,42.42,N/A,N/A,,N/A,N/A,,Croston SBA
+Teh Hangat,Minuman,Medium Demand,Intermittent,Intermittent/Lumpy,1.72,24.24,N/A,N/A,,N/A,N/A,,Croston SBA
+Sweet Corn,Ice Cream Aice,Medium Demand,Lumpy,Intermittent/Lumpy,1.61,45.45,N/A,N/A,,N/A,N/A,,Croston SBA
+Jeruk Hangat,Minuman,Medium Demand,Intermittent,Intermittent/Lumpy,1.22,36.74,N/A,N/A,,N/A,N/A,,Croston SBA
+Choco Malt,Ice Cream Aice,Medium Demand,Lumpy,Intermittent/Lumpy,1.07,61.74,N/A,N/A,,N/A,N/A,,Croston SBA
+Miki Double Choco,Ice Cream Aice,Low Demand,Lumpy,Intermittent/Lumpy,0.99,59.09,N/A,N/A,,N/A,N/A,,Croston SBA
+Kuah Pedas,Tambahan,Low Demand,Intermittent,Intermittent/Lumpy,0.91,79.92,N/A,N/A,,N/A,N/A,,Croston SBA
+Coffee Crispy,Ice Cream Aice,Low Demand,Lumpy,Intermittent/Lumpy,0.9,59.85,N/A,N/A,,N/A,N/A,,Croston SBA
+Urat Merekah,Bakso,Sparse Demand,Lumpy,Intermittent/Lumpy,0.88,92.42,N/A,N/A,,N/A,N/A,,Croston SBA
+Tetelan,Tambahan,Low Demand,Intermittent,Intermittent/Lumpy,0.8,70.45,N/A,N/A,,N/A,N/A,,Croston SBA
+Strawbery Crispy,Ice Cream Aice,Low Demand,Lumpy,Intermittent/Lumpy,0.78,73.86,N/A,N/A,,N/A,N/A,,Croston SBA
+Bakso Jagung,Bakso,Low Demand,Intermittent,Intermittent/Lumpy,0.59,71.59,N/A,N/A,,N/A,N/A,,Croston SBA
+Bakso Kotak,Bakso,Low Demand,Intermittent,Intermittent/Lumpy,0.57,85.23,N/A,N/A,,N/A,N/A,,Croston SBA
+Sundae Coklat,Ice Cream Aice,Low Demand,Intermittent,Intermittent/Lumpy,0.57,72.73,N/A,N/A,,N/A,N/A,,Croston SBA
+Nanas Stik,Ice Cream Aice,Low Demand,Lumpy,Intermittent/Lumpy,0.5,73.86,N/A,N/A,,N/A,N/A,,Croston SBA
+Es Teler Large,Minuman,Low Demand,Intermittent,Intermittent/Lumpy,0.5,83.33,N/A,N/A,,N/A,N/A,,Croston SBA
+Bakso Bulan Gemoy,Bakso,Sparse Demand,Lumpy,Intermittent/Lumpy,0.45,96.97,N/A,N/A,,N/A,N/A,,Croston SBA
+Teh Botol,Minuman,Low Demand,Intermittent,Intermittent/Lumpy,0.42,69.7,N/A,N/A,,N/A,N/A,,Croston SBA
+Teh Hangat Tawar,Minuman,Low Demand,Intermittent,Intermittent/Lumpy,0.42,70.45,N/A,N/A,,N/A,N/A,,Croston SBA
+Semangka Stik,Ice Cream Aice,Low Demand,Lumpy,Intermittent/Lumpy,0.41,79.55,N/A,N/A,,N/A,N/A,,Croston SBA
+Es Teh Tawar,Minuman,Low Demand,Intermittent,Intermittent/Lumpy,0.35,71.97,N/A,N/A,,N/A,N/A,,Croston SBA
+Mie Spicy Barbeque,Mie,Low Demand,Intermittent,Intermittent/Lumpy,0.35,73.86,N/A,N/A,,N/A,N/A,,Croston SBA
+Chocolate Crispy,Ice Cream Aice,Low Demand,Intermittent,Intermittent/Lumpy,0.32,84.09,N/A,N/A,,N/A,N/A,,Croston SBA
+Mie Barbeque,Mie,Low Demand,Intermittent,Intermittent/Lumpy,0.28,78.41,N/A,N/A,,N/A,N/A,,Croston SBA
+Mie Blackpepper,Mie,Low Demand,Intermittent,Intermittent/Lumpy,0.28,77.65,N/A,N/A,,N/A,N/A,,Croston SBA
+Fruizzy Grape,Ice Cream Aice,Low Demand,Intermittent,Intermittent/Lumpy,0.2,89.77,N/A,N/A,,N/A,N/A,,Croston SBA
+Mochi Coklat,Ice Cream Aice,Low Demand,Intermittent,Intermittent/Lumpy,0.17,89.77,N/A,N/A,,N/A,N/A,,Croston SBA
+Sundae Strawberry,Ice Cream Aice,Low Demand,Intermittent,Intermittent/Lumpy,0.17,89.02,N/A,N/A,,N/A,N/A,,Croston SBA
+Jeruk Stik,Ice Cream Aice,Sparse Demand,Intermittent,Intermittent/Lumpy,0.14,90.53,N/A,N/A,,N/A,N/A,,Croston SBA
+Taro Crispy,Ice Cream Aice,Sparse Demand,Intermittent,Intermittent/Lumpy,0.12,94.7,N/A,N/A,,N/A,N/A,,Croston SBA
+Merapi Beranak,Bakso,Sparse Demand,Intermittent,Intermittent/Lumpy,0.12,91.67,N/A,N/A,,N/A,N/A,,Croston SBA
+Air Putih,Minuman,Sparse Demand,Intermittent,Intermittent/Lumpy,0.09,92.8,N/A,N/A,,N/A,N/A,,Croston SBA
+Mochi Vanila,Ice Cream Aice,Sparse Demand,Intermittent,Intermittent/Lumpy,0.09,93.56,N/A,N/A,,N/A,N/A,,Croston SBA
+Bingo Cone,Ice Cream Aice,Sparse Demand,Lumpy,Intermittent/Lumpy,0.08,97.35,N/A,N/A,,N/A,N/A,,Croston SBA
+Choco Melt,Ice Cream Aice,Sparse Demand,Intermittent,Intermittent/Lumpy,0.08,98.86,N/A,N/A,,N/A,N/A,,Croston SBA
+Crispy Balls,Ice Cream Aice,Sparse Demand,Intermittent,Intermittent/Lumpy,0.07,97.35,N/A,N/A,,N/A,N/A,,Croston SBA
+Bakso Beranak,Bakso,Sparse Demand,Intermittent,Intermittent/Lumpy,0.05,95.08,N/A,N/A,,N/A,N/A,,Croston SBA
+Markisa Stik,Ice Cream Aice,Sparse Demand,Intermittent,Intermittent/Lumpy,0.01,99.24,N/A,N/A,,N/A,N/A,,Croston SBA
+Ceker,Tambahan,Sparse Demand,Intermittent,Intermittent/Lumpy,0.01,99.24,N/A,N/A,,N/A,N/A,,Croston SBA
+Mie Teriyaki,Mie,Sparse Demand,Intermittent,Intermittent/Lumpy,0.0,99.62,N/A,N/A,,N/A,N/A,,Croston SBA

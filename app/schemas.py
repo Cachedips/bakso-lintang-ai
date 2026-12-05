@@ -309,6 +309,7 @@ class PredictSalesResponse(BaseModel):
     model_version: str = "SARIMA"
     daily_totals: list[ForecastDay] = Field(default_factory=list)
     menu_forecasts: list[MenuForecastItem] = Field(default_factory=list)
+    weekly_summary: list[dict[str, Any]] = Field(default_factory=list)
     saved_to_db: bool = False
     generated_at: datetime = Field(default_factory=_utcnow)
 

@@ -18,8 +18,11 @@ from statsmodels.tsa.statespace.sarimax import SARIMAX
 from app.forecast_service import (
     ENSEMBLE_FEATURE_COLUMNS,
     EXOG_FEATURE_COLUMNS_V2,
+    INACTIVE_ZERO_DAYS_THRESHOLD,
     build_exog_matrix,
     build_ml_features_for_series,
+    count_trailing_zeros,
+    croston_sba_forecast,
     forecast_ml_recursive,
 )
 
@@ -80,11 +83,13 @@ def _update_readme_table(summary_metrics: dict[str, dict[str, float]], best_ml_l
 
 def evaluate_models(
     demand_csv: Path = DATA_DIR / "daily_item_demand.csv",
-    params_csv: Path = DATA_DIR / "best_model_parameters.csv",
+    params_csv: Path = DATA_DIR / "best_model_parameters_v4.csv",
     menus_csv: Path = DATA_DIR / "seed" / "menus.csv",
     output_json: Path = MODELS_DIR / "model_comparison.json",
     eval_horizon: int = 14,
 ) -> dict[str, Any]:
+    if not params_csv.exists():
+        params_csv = DATA_DIR / "best_model_parameters.csv"
     df_demand = pd.read_csv(demand_csv)
     df_demand["date"] = pd.to_datetime(df_demand["date"])
     df_params = pd.read_csv(params_csv)
@@ -115,43 +120,59 @@ def evaluate_models(
         test_s = series.iloc[-eval_horizon:]
         y_true = test_s.to_numpy(dtype=float)
 
-        order_raw = p_row.get("sarimax_order")
-        seasonal_raw = p_row.get("sarimax_seasonal")
-        if pd.isna(order_raw) or str(order_raw).strip() in {"", "N/A"}:
-            order_raw = p_row["sarima_order"]
-            seasonal_raw = p_row["sarima_seasonal"]
-        order = ast.literal_eval(str(order_raw))
-        seasonal_order = ast.literal_eval(str(seasonal_raw))
-        trend = "c" if (order[1] == 0 and seasonal_order[1] == 0) else "n"
+        op_model = str(p_row.get("operational_model", "")).strip()
+        sbc_class = str(p_row.get("sbc_class", "")).strip()
+        is_inactive = count_trailing_zeros(train_s) >= INACTIVE_ZERO_DAYS_THRESHOLD
 
-        exog_train = build_exog_matrix(train_s.index)
-        exog_test = build_exog_matrix(test_s.index)
-        sarimax_fit = SARIMAX(
-            endog=train_s,
-            exog=exog_train,
-            order=order,
-            seasonal_order=seasonal_order,
-            trend=trend,
-            enforce_stationarity=False,
-            enforce_invertibility=False,
-        ).fit(disp=False, maxiter=200)
-        sarimax_pred = np.clip(
-            np.asarray(sarimax_fit.get_forecast(steps=eval_horizon, exog=exog_test).predicted_mean, dtype=float),
-            0.0,
-            None,
-        )
+        if is_inactive:
+            zero_pred = np.zeros(eval_horizon, dtype=float)
+            sarimax_pred = zero_pred
+            rf_pred = zero_pred
+            mlp_pred = zero_pred
+        elif op_model == "Croston SBA" or sbc_class in {"Intermittent", "Lumpy"}:
+            # Menu Intermittent/Lumpy memakai Croston SBA V4 (tanpa ditimpa MLPRegressor)
+            croston_pred = croston_sba_forecast(train_s, horizon=eval_horizon)
+            sarimax_pred = croston_pred
+            rf_pred = croston_pred
+            mlp_pred = croston_pred
+        else:
+            order_raw = p_row.get("sarimax_order")
+            seasonal_raw = p_row.get("sarimax_seasonal")
+            if pd.isna(order_raw) or str(order_raw).strip() in {"", "N/A"}:
+                order_raw = p_row["sarima_order"]
+                seasonal_raw = p_row["sarima_seasonal"]
+            order = ast.literal_eval(str(order_raw))
+            seasonal_order = ast.literal_eval(str(seasonal_raw))
+            trend = "c" if (order[1] == 0 and seasonal_order[1] == 0) else "n"
 
-        x_tr, y_tr = build_ml_features_for_series(train_s)
-        test_dates = [ts.date() for ts in test_s.index]
+            exog_train = build_exog_matrix(train_s.index)
+            exog_test = build_exog_matrix(test_s.index)
+            sarimax_fit = SARIMAX(
+                endog=train_s,
+                exog=exog_train,
+                order=order,
+                seasonal_order=seasonal_order,
+                trend=trend,
+                enforce_stationarity=False,
+                enforce_invertibility=False,
+            ).fit(disp=False, maxiter=200)
+            sarimax_pred = np.clip(
+                np.asarray(sarimax_fit.get_forecast(steps=eval_horizon, exog=exog_test).predicted_mean, dtype=float),
+                0.0,
+                None,
+            )
 
-        rf_model = RandomForestRegressor(n_estimators=100, max_depth=8, random_state=42).fit(x_tr, y_tr)
-        rf_pred = forecast_ml_recursive(rf_model, train_s.tail(14).tolist(), test_dates)
+            x_tr, y_tr = build_ml_features_for_series(train_s)
+            test_dates = [ts.date() for ts in test_s.index]
 
-        mlp_model = make_pipeline(
-            StandardScaler(),
-            MLPRegressor(hidden_layer_sizes=(64, 32), max_iter=500, random_state=42),
-        ).fit(x_tr, y_tr)
-        mlp_pred = forecast_ml_recursive(mlp_model, train_s.tail(14).tolist(), test_dates)
+            rf_model = RandomForestRegressor(n_estimators=100, max_depth=8, random_state=42).fit(x_tr, y_tr)
+            rf_pred = forecast_ml_recursive(rf_model, train_s.tail(14).tolist(), test_dates)
+
+            mlp_model = make_pipeline(
+                StandardScaler(),
+                MLPRegressor(hidden_layer_sizes=(64, 32), max_iter=500, random_state=42),
+            ).fit(x_tr, y_tr)
+            mlp_pred = forecast_ml_recursive(mlp_model, train_s.tail(14).tolist(), test_dates)
 
         all_true.append(y_true)
         preds_by_model["SARIMAX"].append(sarimax_pred)

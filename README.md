@@ -38,10 +38,10 @@ Evaluasi dilakukan secara adil pada holdout **14 hari terakhir** untuk seluruh m
 
 | Pendekatan Model | MAE | RMSE | MAPE (%) |
 |---|---:|---:|---:|
-| **SARIMAX (Baseline DS)** | 6.5956 | 12.0250 | 41.08% |
-| **RandomForestRegressor (ML)** | 6.4113 | 11.0642 | 41.22% |
-| **MLPRegressor (Neural Network)** | 6.1019 | 10.9236 | 39.52% |
-| **Hybrid Ensemble (50% SARIMAX + 50% MLPRegressor)** | **6.2834** | **11.3759** | **39.98%** |
+| **SARIMAX (Baseline DS)** | 6.0921 | 10.8835 | 40.35% |
+| **RandomForestRegressor (ML)** | 6.3947 | 11.0369 | 41.05% |
+| **MLPRegressor (Neural Network)** | 6.1306 | 10.9098 | 40.13% |
+| **Hybrid Ensemble (60% SARIMAX + 40% MLPRegressor)** | **6.0972** | **10.8649** | **40.18%** |
 
 > Catatan: MAPE dihitung pada hari dengan permintaan aktual > 0 porsi.
 <!-- MODEL_EVAL_END -->

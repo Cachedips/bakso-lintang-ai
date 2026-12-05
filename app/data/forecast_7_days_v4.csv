@@ -1,0 +1,484 @@
+date,item_name,model_used,forecast_mean,p80_daily_share,p90_daily_share,weekly_p80_ceil,weekly_p90_ceil,is_inactive
+2026-09-25,Bakso Kecil,SARIMAX,45.153,50.5471,54.4739,392,422,False
+2026-09-26,Bakso Kecil,SARIMAX,55.2624,61.8642,66.6702,392,422,False
+2026-09-27,Bakso Kecil,SARIMAX,64.0927,71.7494,77.3233,392,422,False
+2026-09-28,Bakso Kecil,SARIMAX,45.0108,50.3879,54.3024,392,422,False
+2026-09-29,Bakso Kecil,SARIMAX,44.7299,50.0734,53.9635,392,422,False
+2026-09-30,Bakso Kecil,SARIMAX,51.8842,58.0824,62.5947,392,422,False
+2026-10-01,Bakso Kecil,SARIMAX,43.4197,48.6067,52.3828,392,422,False
+2026-09-25,Mie Kuning/Putih,SARIMAX,26.9876,30.2925,32.6985,229,247,False
+2026-09-26,Mie Kuning/Putih,SARIMAX,28.7243,32.2419,34.8027,229,247,False
+2026-09-27,Mie Kuning/Putih,SARIMAX,38.3727,43.0719,46.4928,229,247,False
+2026-09-28,Mie Kuning/Putih,SARIMAX,25.6712,28.8149,31.1035,229,247,False
+2026-09-29,Mie Kuning/Putih,SARIMAX,28.2921,31.7568,34.279,229,247,False
+2026-09-30,Mie Kuning/Putih,SARIMAX,29.2139,32.7915,35.3959,229,247,False
+2026-10-01,Mie Kuning/Putih,SARIMAX,26.1424,29.3438,31.6744,229,247,False
+2026-09-25,Es Teh/Lemontea Refill,SARIMAX,19.4701,22.2761,24.3188,187,204,False
+2026-09-26,Es Teh/Lemontea Refill,SARIMAX,22.4322,25.6651,28.0186,187,204,False
+2026-09-27,Es Teh/Lemontea Refill,SARIMAX,27.6528,31.638,34.5393,187,204,False
+2026-09-28,Es Teh/Lemontea Refill,SARIMAX,22.6964,25.9673,28.3486,187,204,False
+2026-09-29,Es Teh/Lemontea Refill,SARIMAX,23.6745,27.0864,29.5702,187,204,False
+2026-09-30,Es Teh/Lemontea Refill,SARIMAX,25.0592,28.6707,31.2998,187,204,False
+2026-10-01,Es Teh/Lemontea Refill,SARIMAX,22.2223,25.4249,27.7564,187,204,False
+2026-09-25,Tahu,SARIMAX,15.7152,17.8362,19.3802,144,157,False
+2026-09-26,Tahu,SARIMAX,16.3923,18.6047,20.2152,144,157,False
+2026-09-27,Tahu,SARIMAX,22.7193,25.7856,28.0178,144,157,False
+2026-09-28,Tahu,SARIMAX,15.5491,17.6477,19.1754,144,157,False
+2026-09-29,Tahu,SARIMAX,18.8291,21.3703,23.2203,144,157,False
+2026-09-30,Tahu,SARIMAX,20.7342,23.5326,25.5697,144,157,False
+2026-10-01,Tahu,SARIMAX,16.8878,19.167,20.8263,144,157,False
+2026-09-25,Bakso Urat Kecil,SARIMAX,18.2167,20.5044,22.1699,144,155,False
+2026-09-26,Bakso Urat Kecil,SARIMAX,19.0935,21.4914,23.237,144,155,False
+2026-09-27,Bakso Urat Kecil,SARIMAX,19.5588,22.0151,23.8033,144,155,False
+2026-09-28,Bakso Urat Kecil,SARIMAX,15.2137,17.1243,18.5152,144,155,False
+2026-09-29,Bakso Urat Kecil,SARIMAX,18.5553,20.8856,22.582,144,155,False
+2026-09-30,Bakso Urat Kecil,SARIMAX,19.0789,21.4749,23.2192,144,155,False
+2026-10-01,Bakso Urat Kecil,SARIMAX,17.6135,19.8255,21.4358,144,155,False
+2026-09-25,Mie Ayam,SARIMAX,14.6563,16.4932,17.8304,138,149,False
+2026-09-26,Mie Ayam,SARIMAX,14.9639,16.8393,18.2046,138,149,False
+2026-09-27,Mie Ayam,SARIMAX,20.5821,23.1616,25.0395,138,149,False
+2026-09-28,Mie Ayam,SARIMAX,17.2177,19.3756,20.9465,138,149,False
+2026-09-29,Mie Ayam,SARIMAX,18.0063,20.263,21.9059,138,149,False
+2026-09-30,Mie Ayam,SARIMAX,21.0003,23.6322,25.5483,138,149,False
+2026-10-01,Mie Ayam,SARIMAX,15.3416,17.2643,18.6641,138,149,False
+2026-09-25,Somay,SARIMAX,13.1737,15.0096,16.3461,125,136,False
+2026-09-26,Somay,SARIMAX,15.6611,17.8436,19.4325,125,136,False
+2026-09-27,Somay,SARIMAX,18.5576,21.1438,23.0265,125,136,False
+2026-09-28,Somay,SARIMAX,13.3915,15.2577,16.6163,125,136,False
+2026-09-29,Somay,SARIMAX,17.3471,19.7646,21.5245,125,136,False
+2026-09-30,Somay,SARIMAX,17.5821,20.0323,21.8161,125,136,False
+2026-10-01,Somay,SARIMAX,13.6089,15.5054,16.8861,125,136,False
+2026-09-25,Bakso Isi Keju,SARIMAX,16.8475,18.8644,20.3327,135,146,False
+2026-09-26,Bakso Isi Keju,SARIMAX,17.5707,19.6742,21.2055,135,146,False
+2026-09-27,Bakso Isi Keju,SARIMAX,23.7877,26.6355,28.7086,135,146,False
+2026-09-28,Bakso Isi Keju,SARIMAX,14.9289,16.7161,18.0172,135,146,False
+2026-09-29,Bakso Isi Keju,SARIMAX,15.7832,17.6727,19.0482,135,146,False
+2026-09-30,Bakso Isi Keju,SARIMAX,15.5693,17.4332,18.7901,135,146,False
+2026-10-01,Bakso Isi Keju,SARIMAX,15.6912,17.5697,18.9372,135,146,False
+2026-09-25,Goreng Panjang,SARIMAX,11.6184,12.9517,13.9224,98,106,False
+2026-09-26,Goreng Panjang,SARIMAX,12.9012,14.3817,15.4595,98,106,False
+2026-09-27,Goreng Panjang,SARIMAX,14.9166,16.6284,17.8746,98,106,False
+2026-09-28,Goreng Panjang,SARIMAX,10.93,12.1843,13.0974,98,106,False
+2026-09-29,Goreng Panjang,SARIMAX,12.0445,13.4267,14.433,98,106,False
+2026-09-30,Goreng Panjang,SARIMAX,12.8705,14.3475,15.4228,98,106,False
+2026-10-01,Goreng Panjang,SARIMAX,12.4701,13.9012,14.943,98,106,False
+2026-09-25,Kemasan,SARIMAX,6.6633,8.0318,9.0281,58,65,False
+2026-09-26,Kemasan,SARIMAX,5.7673,6.9518,7.8141,58,65,False
+2026-09-27,Kemasan,SARIMAX,10.687,12.8819,14.4798,58,65,False
+2026-09-28,Kemasan,SARIMAX,5.4432,6.5611,7.375,58,65,False
+2026-09-29,Kemasan,SARIMAX,6.631,7.9929,8.9843,58,65,False
+2026-09-30,Kemasan,SARIMAX,7.9535,9.587,10.7762,58,65,False
+2026-10-01,Kemasan,SARIMAX,4.2722,5.1496,5.7884,58,65,False
+2026-09-25,Bakso Goreng,SARIMAX,11.2699,12.7131,13.7637,84,91,False
+2026-09-26,Bakso Goreng,SARIMAX,11.174,12.6049,13.6466,84,91,False
+2026-09-27,Bakso Goreng,SARIMAX,12.2296,13.7957,14.9358,84,91,False
+2026-09-28,Bakso Goreng,SARIMAX,8.2704,9.3295,10.1005,84,91,False
+2026-09-29,Bakso Goreng,SARIMAX,10.0776,11.3681,12.3076,84,91,False
+2026-09-30,Bakso Goreng,SARIMAX,10.3454,11.6702,12.6346,84,91,False
+2026-10-01,Bakso Goreng,SARIMAX,10.8547,12.2447,13.2566,84,91,False
+2026-09-25,Bakso Jamur,SARIMAX,10.2137,11.5063,12.4473,85,92,False
+2026-09-26,Bakso Jamur,SARIMAX,10.0824,11.3584,12.2873,85,92,False
+2026-09-27,Bakso Jamur,SARIMAX,13.2011,14.8718,16.088,85,92,False
+2026-09-28,Bakso Jamur,SARIMAX,8.8531,9.9735,10.7891,85,92,False
+2026-09-29,Bakso Jamur,SARIMAX,11.1538,12.5654,13.593,85,92,False
+2026-09-30,Bakso Jamur,SARIMAX,11.3439,12.7795,13.8246,85,92,False
+2026-10-01,Bakso Jamur,SARIMAX,9.9094,11.1635,12.0764,85,92,False
+2026-09-25,Goreng Kembang,SARIMAX,8.4705,9.536,10.3117,84,91,False
+2026-09-26,Goreng Kembang,SARIMAX,10.351,11.6531,12.601,84,91,False
+2026-09-27,Goreng Kembang,SARIMAX,13.7431,15.4719,16.7304,84,91,False
+2026-09-28,Goreng Kembang,SARIMAX,8.8534,9.9671,10.7779,84,91,False
+2026-09-29,Goreng Kembang,SARIMAX,10.7832,12.1396,13.1271,84,91,False
+2026-09-30,Goreng Kembang,SARIMAX,11.3929,12.826,13.8694,84,91,False
+2026-10-01,Goreng Kembang,SARIMAX,10.4507,11.7653,12.7224,84,91,False
+2026-09-25,Isi Telor Puyuh,SARIMAX,8.2663,9.3277,10.1004,73,79,False
+2026-09-26,Isi Telor Puyuh,SARIMAX,9.8905,11.1604,12.0849,73,79,False
+2026-09-27,Isi Telor Puyuh,SARIMAX,12.3658,13.9536,15.1094,73,79,False
+2026-09-28,Isi Telor Puyuh,SARIMAX,7.939,8.9584,9.7005,73,79,False
+2026-09-29,Isi Telor Puyuh,SARIMAX,9.1511,10.3261,11.1815,73,79,False
+2026-09-30,Isi Telor Puyuh,SARIMAX,8.1796,9.2299,9.9944,73,79,False
+2026-10-01,Isi Telor Puyuh,SARIMAX,8.2569,9.3171,10.0889,73,79,False
+2026-09-25,Bakso Urat Jumbo,SARIMAX,11.3317,12.7941,13.7372,90,97,False
+2026-09-26,Bakso Urat Jumbo,SARIMAX,12.5363,14.1541,15.1975,90,97,False
+2026-09-27,Bakso Urat Jumbo,SARIMAX,13.1609,14.8593,15.9547,90,97,False
+2026-09-28,Bakso Urat Jumbo,SARIMAX,10.4216,11.7665,12.6339,90,97,False
+2026-09-29,Bakso Urat Jumbo,SARIMAX,11.66,13.1647,14.1352,90,97,False
+2026-09-30,Bakso Urat Jumbo,SARIMAX,10.6621,12.038,12.9254,90,97,False
+2026-10-01,Bakso Urat Jumbo,SARIMAX,9.8908,11.1672,11.9904,90,97,False
+2026-09-25,Tahu Putih,SARIMAX,6.5174,7.573,8.2538,63,69,False
+2026-09-26,Tahu Putih,SARIMAX,7.6678,8.9097,9.7107,63,69,False
+2026-09-27,Tahu Putih,SARIMAX,9.4667,11.0,11.9888,63,69,False
+2026-09-28,Tahu Putih,SARIMAX,7.1987,8.3646,9.1166,63,69,False
+2026-09-29,Tahu Putih,SARIMAX,7.3838,8.5797,9.351,63,69,False
+2026-09-30,Tahu Putih,SARIMAX,7.8591,9.132,9.9529,63,69,False
+2026-10-01,Tahu Putih,SARIMAX,7.9525,9.2405,10.0712,63,69,False
+2026-09-25,Bakso Jumbo Merekah,SARIMAX,2.6326,3.5746,4.1821,32,37,False
+2026-09-26,Bakso Jumbo Merekah,SARIMAX,2.1605,2.9336,3.4321,32,37,False
+2026-09-27,Bakso Jumbo Merekah,SARIMAX,4.1308,5.6089,6.5621,32,37,False
+2026-09-28,Bakso Jumbo Merekah,SARIMAX,3.4506,4.6853,5.4816,32,37,False
+2026-09-29,Bakso Jumbo Merekah,SARIMAX,3.4868,4.7344,5.5391,32,37,False
+2026-09-30,Bakso Jumbo Merekah,SARIMAX,3.3593,4.5613,5.3365,32,37,False
+2026-10-01,Bakso Jumbo Merekah,SARIMAX,3.8558,5.2355,6.1252,32,37,False
+2026-09-25,Goreng Isi Ayam,SARIMAX,5.8686,6.8465,7.4772,54,59,False
+2026-09-26,Goreng Isi Ayam,SARIMAX,6.9035,8.0539,8.7958,54,59,False
+2026-09-27,Goreng Isi Ayam,SARIMAX,7.5223,8.7758,9.5842,54,59,False
+2026-09-28,Goreng Isi Ayam,SARIMAX,6.0242,7.028,7.6755,54,59,False
+2026-09-29,Goreng Isi Ayam,SARIMAX,6.208,7.2425,7.9096,54,59,False
+2026-09-30,Goreng Isi Ayam,SARIMAX,7.1992,8.3988,9.1725,54,59,False
+2026-10-01,Goreng Isi Ayam,SARIMAX,6.1421,7.1656,7.8257,54,59,False
+2026-09-25,Air Mineral,SARIMAX,6.8391,7.9313,8.6357,56,61,False
+2026-09-26,Air Mineral,SARIMAX,6.0898,7.0623,7.6896,56,61,False
+2026-09-27,Air Mineral,SARIMAX,7.3868,8.5665,9.3273,56,61,False
+2026-09-28,Air Mineral,SARIMAX,5.9901,6.9467,7.5637,56,61,False
+2026-09-29,Air Mineral,SARIMAX,6.7797,7.8624,8.5607,56,61,False
+2026-09-30,Air Mineral,SARIMAX,7.5721,8.7814,9.5612,56,61,False
+2026-10-01,Air Mineral,SARIMAX,7.0594,8.1868,8.9139,56,61,False
+2026-09-25,Bakso Pedas,Croston SBA,0.0,5.0221,13.0871,36,92,False
+2026-09-26,Bakso Pedas,Croston SBA,0.0,5.0221,13.0871,36,92,False
+2026-09-27,Bakso Pedas,Croston SBA,0.0,5.0221,13.0871,36,92,False
+2026-09-28,Bakso Pedas,Croston SBA,0.0,5.0221,13.0871,36,92,False
+2026-09-29,Bakso Pedas,Croston SBA,0.0,5.0221,13.0871,36,92,False
+2026-09-30,Bakso Pedas,Croston SBA,0.0,5.0221,13.0871,36,92,False
+2026-10-01,Bakso Pedas,Croston SBA,0.0,5.0221,13.0871,36,92,False
+2026-09-25,Lontong,SARIMAX,4.7487,5.5809,6.1177,44,48,False
+2026-09-26,Lontong,SARIMAX,4.888,5.7446,6.2971,44,48,False
+2026-09-27,Lontong,SARIMAX,5.7895,6.8041,7.4585,44,48,False
+2026-09-28,Lontong,SARIMAX,5.2367,6.1545,6.7464,44,48,False
+2026-09-29,Lontong,SARIMAX,5.6955,6.6937,7.3374,44,48,False
+2026-09-30,Lontong,SARIMAX,5.7937,6.8091,7.4639,44,48,False
+2026-10-01,Lontong,SARIMAX,4.9974,5.8732,6.4381,44,48,False
+2026-09-25,Pangsit Mie,SARIMAX,4.3705,5.2362,5.7946,39,43,False
+2026-09-26,Pangsit Mie,SARIMAX,4.713,5.6466,6.2487,39,43,False
+2026-09-27,Pangsit Mie,SARIMAX,5.9169,7.089,7.8448,39,43,False
+2026-09-28,Pangsit Mie,SARIMAX,3.6097,4.3247,4.7859,39,43,False
+2026-09-29,Pangsit Mie,SARIMAX,4.3033,5.1557,5.7055,39,43,False
+2026-09-30,Pangsit Mie,SARIMAX,4.2145,5.0493,5.5877,39,43,False
+2026-10-01,Pangsit Mie,SARIMAX,5.0993,6.1094,6.7608,39,43,False
+2026-09-25,Bakso Mercon Besar,Croston SBA,4.5146,7.391,12.0102,52,85,False
+2026-09-26,Bakso Mercon Besar,Croston SBA,4.5146,7.391,12.0102,52,85,False
+2026-09-27,Bakso Mercon Besar,Croston SBA,4.5146,7.391,12.0102,52,85,False
+2026-09-28,Bakso Mercon Besar,Croston SBA,4.5146,7.391,12.0102,52,85,False
+2026-09-29,Bakso Mercon Besar,Croston SBA,4.5146,7.391,12.0102,52,85,False
+2026-09-30,Bakso Mercon Besar,Croston SBA,4.5146,7.391,12.0102,52,85,False
+2026-10-01,Bakso Mercon Besar,Croston SBA,4.5146,7.391,12.0102,52,85,False
+2026-09-25,Es Teler Regular,Croston SBA,8.9481,10.8423,13.8841,76,98,False
+2026-09-26,Es Teler Regular,Croston SBA,8.9481,10.8423,13.8841,76,98,False
+2026-09-27,Es Teler Regular,Croston SBA,8.9481,10.8423,13.8841,76,98,False
+2026-09-28,Es Teler Regular,Croston SBA,8.9481,10.8423,13.8841,76,98,False
+2026-09-29,Es Teler Regular,Croston SBA,8.9481,10.8423,13.8841,76,98,False
+2026-09-30,Es Teler Regular,Croston SBA,8.9481,10.8423,13.8841,76,98,False
+2026-10-01,Es Teler Regular,Croston SBA,8.9481,10.8423,13.8841,76,98,False
+2026-09-25,Halus Special,Croston SBA,0.0931,1.9435,4.9149,14,35,False
+2026-09-26,Halus Special,Croston SBA,0.0931,1.9435,4.9149,14,35,False
+2026-09-27,Halus Special,Croston SBA,0.0931,1.9435,4.9149,14,35,False
+2026-09-28,Halus Special,Croston SBA,0.0931,1.9435,4.9149,14,35,False
+2026-09-29,Halus Special,Croston SBA,0.0931,1.9435,4.9149,14,35,False
+2026-09-30,Halus Special,Croston SBA,0.0931,1.9435,4.9149,14,35,False
+2026-10-01,Halus Special,Croston SBA,0.0931,1.9435,4.9149,14,35,False
+2026-09-25,Bakso Telur Asin,SARIMAX,1.8892,2.2274,2.4455,18,20,False
+2026-09-26,Bakso Telur Asin,SARIMAX,2.1877,2.5793,2.8319,18,20,False
+2026-09-27,Bakso Telur Asin,SARIMAX,3.0432,3.5879,3.9393,18,20,False
+2026-09-28,Bakso Telur Asin,SARIMAX,1.4227,1.6774,1.8416,18,20,False
+2026-09-29,Bakso Telur Asin,SARIMAX,2.0767,2.4484,2.6882,18,20,False
+2026-09-30,Bakso Telur Asin,SARIMAX,2.4017,2.8316,3.1089,18,20,False
+2026-10-01,Bakso Telur Asin,SARIMAX,2.2205,2.618,2.8743,18,20,False
+2026-09-25,Es Jeruk,SARIMAX,1.9823,2.3231,2.5429,19,20,False
+2026-09-26,Es Jeruk,SARIMAX,2.8547,3.3455,3.662,19,20,False
+2026-09-27,Es Jeruk,SARIMAX,2.9998,3.5155,3.8482,19,20,False
+2026-09-28,Es Jeruk,SARIMAX,1.5388,1.8034,1.974,19,20,False
+2026-09-29,Es Jeruk,SARIMAX,1.9209,2.2512,2.4641,19,20,False
+2026-09-30,Es Jeruk,SARIMAX,2.1555,2.5261,2.7651,19,20,False
+2026-10-01,Es Jeruk,SARIMAX,1.9621,2.2994,2.517,19,20,False
+2026-09-25,Isi Telor Ayam,SARIMAX,1.5953,1.9137,2.119,14,16,False
+2026-09-26,Isi Telor Ayam,SARIMAX,1.2238,1.468,1.6256,14,16,False
+2026-09-27,Isi Telor Ayam,SARIMAX,2.3387,2.8055,3.1065,14,16,False
+2026-09-28,Isi Telor Ayam,SARIMAX,1.7489,2.0979,2.3231,14,16,False
+2026-09-29,Isi Telor Ayam,SARIMAX,1.6899,2.0272,2.2447,14,16,False
+2026-09-30,Isi Telor Ayam,SARIMAX,1.4132,1.6952,1.8772,14,16,False
+2026-10-01,Isi Telor Ayam,SARIMAX,1.532,1.8378,2.035,14,16,False
+2026-09-25,Mie Gebres,SARIMAX,2.4171,2.7553,2.9734,19,20,False
+2026-09-26,Mie Gebres,SARIMAX,1.8458,2.1041,2.2706,19,20,False
+2026-09-27,Mie Gebres,SARIMAX,2.3447,2.6728,2.8843,19,20,False
+2026-09-28,Mie Gebres,SARIMAX,1.9822,2.2595,2.4384,19,20,False
+2026-09-29,Mie Gebres,SARIMAX,2.7681,3.1554,3.4052,19,20,False
+2026-09-30,Mie Gebres,SARIMAX,2.2711,2.5889,2.7938,19,20,False
+2026-10-01,Mie Gebres,SARIMAX,2.4127,2.7503,2.968,19,20,False
+2026-09-25,Miki Miki Stik,Croston SBA,1.5609,2.9265,5.1196,21,36,False
+2026-09-26,Miki Miki Stik,Croston SBA,1.5609,2.9265,5.1196,21,36,False
+2026-09-27,Miki Miki Stik,Croston SBA,1.5609,2.9265,5.1196,21,36,False
+2026-09-28,Miki Miki Stik,Croston SBA,1.5609,2.9265,5.1196,21,36,False
+2026-09-29,Miki Miki Stik,Croston SBA,1.5609,2.9265,5.1196,21,36,False
+2026-09-30,Miki Miki Stik,Croston SBA,1.5609,2.9265,5.1196,21,36,False
+2026-10-01,Miki Miki Stik,Croston SBA,1.5609,2.9265,5.1196,21,36,False
+2026-09-25,Teh Hangat,Croston SBA,1.7989,3.0617,5.0895,22,36,False
+2026-09-26,Teh Hangat,Croston SBA,1.7989,3.0617,5.0895,22,36,False
+2026-09-27,Teh Hangat,Croston SBA,1.7989,3.0617,5.0895,22,36,False
+2026-09-28,Teh Hangat,Croston SBA,1.7989,3.0617,5.0895,22,36,False
+2026-09-29,Teh Hangat,Croston SBA,1.7989,3.0617,5.0895,22,36,False
+2026-09-30,Teh Hangat,Croston SBA,1.7989,3.0617,5.0895,22,36,False
+2026-10-01,Teh Hangat,Croston SBA,1.7989,3.0617,5.0895,22,36,False
+2026-09-25,Sweet Corn,Croston SBA,2.1472,3.3327,5.2364,24,37,False
+2026-09-26,Sweet Corn,Croston SBA,2.1472,3.3327,5.2364,24,37,False
+2026-09-27,Sweet Corn,Croston SBA,2.1472,3.3327,5.2364,24,37,False
+2026-09-28,Sweet Corn,Croston SBA,2.1472,3.3327,5.2364,24,37,False
+2026-09-29,Sweet Corn,Croston SBA,2.1472,3.3327,5.2364,24,37,False
+2026-09-30,Sweet Corn,Croston SBA,2.1472,3.3327,5.2364,24,37,False
+2026-10-01,Sweet Corn,Croston SBA,2.1472,3.3327,5.2364,24,37,False
+2026-09-25,Jeruk Hangat,Croston SBA,1.1591,2.0548,3.4931,15,25,False
+2026-09-26,Jeruk Hangat,Croston SBA,1.1591,2.0548,3.4931,15,25,False
+2026-09-27,Jeruk Hangat,Croston SBA,1.1591,2.0548,3.4931,15,25,False
+2026-09-28,Jeruk Hangat,Croston SBA,1.1591,2.0548,3.4931,15,25,False
+2026-09-29,Jeruk Hangat,Croston SBA,1.1591,2.0548,3.4931,15,25,False
+2026-09-30,Jeruk Hangat,Croston SBA,1.1591,2.0548,3.4931,15,25,False
+2026-10-01,Jeruk Hangat,Croston SBA,1.1591,2.0548,3.4931,15,25,False
+2026-09-25,Choco Malt,Croston SBA,0.0168,0.8037,2.0673,6,15,False
+2026-09-26,Choco Malt,Croston SBA,0.0168,0.8037,2.0673,6,15,False
+2026-09-27,Choco Malt,Croston SBA,0.0168,0.8037,2.0673,6,15,False
+2026-09-28,Choco Malt,Croston SBA,0.0168,0.8037,2.0673,6,15,False
+2026-09-29,Choco Malt,Croston SBA,0.0168,0.8037,2.0673,6,15,False
+2026-09-30,Choco Malt,Croston SBA,0.0168,0.8037,2.0673,6,15,False
+2026-10-01,Choco Malt,Croston SBA,0.0168,0.8037,2.0673,6,15,False
+2026-09-25,Miki Double Choco,Croston SBA,0.7365,1.4655,2.6362,11,19,False
+2026-09-26,Miki Double Choco,Croston SBA,0.7365,1.4655,2.6362,11,19,False
+2026-09-27,Miki Double Choco,Croston SBA,0.7365,1.4655,2.6362,11,19,False
+2026-09-28,Miki Double Choco,Croston SBA,0.7365,1.4655,2.6362,11,19,False
+2026-09-29,Miki Double Choco,Croston SBA,0.7365,1.4655,2.6362,11,19,False
+2026-09-30,Miki Double Choco,Croston SBA,0.7365,1.4655,2.6362,11,19,False
+2026-10-01,Miki Double Choco,Croston SBA,0.7365,1.4655,2.6362,11,19,False
+2026-09-25,Kuah Pedas,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-09-26,Kuah Pedas,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-09-27,Kuah Pedas,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-09-28,Kuah Pedas,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-09-29,Kuah Pedas,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-09-30,Kuah Pedas,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-10-01,Kuah Pedas,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-09-25,Coffee Crispy,Croston SBA,1.1236,1.7857,2.8489,13,20,False
+2026-09-26,Coffee Crispy,Croston SBA,1.1236,1.7857,2.8489,13,20,False
+2026-09-27,Coffee Crispy,Croston SBA,1.1236,1.7857,2.8489,13,20,False
+2026-09-28,Coffee Crispy,Croston SBA,1.1236,1.7857,2.8489,13,20,False
+2026-09-29,Coffee Crispy,Croston SBA,1.1236,1.7857,2.8489,13,20,False
+2026-09-30,Coffee Crispy,Croston SBA,1.1236,1.7857,2.8489,13,20,False
+2026-10-01,Coffee Crispy,Croston SBA,1.1236,1.7857,2.8489,13,20,False
+2026-09-25,Urat Merekah,Croston SBA,0.0,0.6426,1.6744,5,12,False
+2026-09-26,Urat Merekah,Croston SBA,0.0,0.6426,1.6744,5,12,False
+2026-09-27,Urat Merekah,Croston SBA,0.0,0.6426,1.6744,5,12,False
+2026-09-28,Urat Merekah,Croston SBA,0.0,0.6426,1.6744,5,12,False
+2026-09-29,Urat Merekah,Croston SBA,0.0,0.6426,1.6744,5,12,False
+2026-09-30,Urat Merekah,Croston SBA,0.0,0.6426,1.6744,5,12,False
+2026-10-01,Urat Merekah,Croston SBA,0.0,0.6426,1.6744,5,12,False
+2026-09-25,Tetelan,Croston SBA,1.2625,1.8469,2.7853,13,20,False
+2026-09-26,Tetelan,Croston SBA,1.2625,1.8469,2.7853,13,20,False
+2026-09-27,Tetelan,Croston SBA,1.2625,1.8469,2.7853,13,20,False
+2026-09-28,Tetelan,Croston SBA,1.2625,1.8469,2.7853,13,20,False
+2026-09-29,Tetelan,Croston SBA,1.2625,1.8469,2.7853,13,20,False
+2026-09-30,Tetelan,Croston SBA,1.2625,1.8469,2.7853,13,20,False
+2026-10-01,Tetelan,Croston SBA,1.2625,1.8469,2.7853,13,20,False
+2026-09-25,Strawbery Crispy,Croston SBA,1.1572,1.7304,2.6509,13,19,False
+2026-09-26,Strawbery Crispy,Croston SBA,1.1572,1.7304,2.6509,13,19,False
+2026-09-27,Strawbery Crispy,Croston SBA,1.1572,1.7304,2.6509,13,19,False
+2026-09-28,Strawbery Crispy,Croston SBA,1.1572,1.7304,2.6509,13,19,False
+2026-09-29,Strawbery Crispy,Croston SBA,1.1572,1.7304,2.6509,13,19,False
+2026-09-30,Strawbery Crispy,Croston SBA,1.1572,1.7304,2.6509,13,19,False
+2026-10-01,Strawbery Crispy,Croston SBA,1.1572,1.7304,2.6509,13,19,False
+2026-09-25,Bakso Jagung,Croston SBA,0.0002,0.434,1.1306,4,8,False
+2026-09-26,Bakso Jagung,Croston SBA,0.0002,0.434,1.1306,4,8,False
+2026-09-27,Bakso Jagung,Croston SBA,0.0002,0.434,1.1306,4,8,False
+2026-09-28,Bakso Jagung,Croston SBA,0.0002,0.434,1.1306,4,8,False
+2026-09-29,Bakso Jagung,Croston SBA,0.0002,0.434,1.1306,4,8,False
+2026-09-30,Bakso Jagung,Croston SBA,0.0002,0.434,1.1306,4,8,False
+2026-10-01,Bakso Jagung,Croston SBA,0.0002,0.434,1.1306,4,8,False
+2026-09-25,Bakso Kotak,Croston SBA,0.6044,1.0243,1.6987,8,12,False
+2026-09-26,Bakso Kotak,Croston SBA,0.6044,1.0243,1.6987,8,12,False
+2026-09-27,Bakso Kotak,Croston SBA,0.6044,1.0243,1.6987,8,12,False
+2026-09-28,Bakso Kotak,Croston SBA,0.6044,1.0243,1.6987,8,12,False
+2026-09-29,Bakso Kotak,Croston SBA,0.6044,1.0243,1.6987,8,12,False
+2026-09-30,Bakso Kotak,Croston SBA,0.6044,1.0243,1.6987,8,12,False
+2026-10-01,Bakso Kotak,Croston SBA,0.6044,1.0243,1.6987,8,12,False
+2026-09-25,Sundae Coklat,Croston SBA,0.779,1.1961,1.866,9,14,False
+2026-09-26,Sundae Coklat,Croston SBA,0.779,1.1961,1.866,9,14,False
+2026-09-27,Sundae Coklat,Croston SBA,0.779,1.1961,1.866,9,14,False
+2026-09-28,Sundae Coklat,Croston SBA,0.779,1.1961,1.866,9,14,False
+2026-09-29,Sundae Coklat,Croston SBA,0.779,1.1961,1.866,9,14,False
+2026-09-30,Sundae Coklat,Croston SBA,0.779,1.1961,1.866,9,14,False
+2026-10-01,Sundae Coklat,Croston SBA,0.779,1.1961,1.866,9,14,False
+2026-09-25,Nanas Stik,Croston SBA,0.6047,0.9747,1.5688,7,11,False
+2026-09-26,Nanas Stik,Croston SBA,0.6047,0.9747,1.5688,7,11,False
+2026-09-27,Nanas Stik,Croston SBA,0.6047,0.9747,1.5688,7,11,False
+2026-09-28,Nanas Stik,Croston SBA,0.6047,0.9747,1.5688,7,11,False
+2026-09-29,Nanas Stik,Croston SBA,0.6047,0.9747,1.5688,7,11,False
+2026-09-30,Nanas Stik,Croston SBA,0.6047,0.9747,1.5688,7,11,False
+2026-10-01,Nanas Stik,Croston SBA,0.6047,0.9747,1.5688,7,11,False
+2026-09-25,Es Teler Large,Croston SBA,0.936,1.3005,1.8858,10,14,False
+2026-09-26,Es Teler Large,Croston SBA,0.936,1.3005,1.8858,10,14,False
+2026-09-27,Es Teler Large,Croston SBA,0.936,1.3005,1.8858,10,14,False
+2026-09-28,Es Teler Large,Croston SBA,0.936,1.3005,1.8858,10,14,False
+2026-09-29,Es Teler Large,Croston SBA,0.936,1.3005,1.8858,10,14,False
+2026-09-30,Es Teler Large,Croston SBA,0.936,1.3005,1.8858,10,14,False
+2026-10-01,Es Teler Large,Croston SBA,0.936,1.3005,1.8858,10,14,False
+2026-09-25,Bakso Bulan Gemoy,Croston SBA,0.0,0.332,0.8651,3,7,False
+2026-09-26,Bakso Bulan Gemoy,Croston SBA,0.0,0.332,0.8651,3,7,False
+2026-09-27,Bakso Bulan Gemoy,Croston SBA,0.0,0.332,0.8651,3,7,False
+2026-09-28,Bakso Bulan Gemoy,Croston SBA,0.0,0.332,0.8651,3,7,False
+2026-09-29,Bakso Bulan Gemoy,Croston SBA,0.0,0.332,0.8651,3,7,False
+2026-09-30,Bakso Bulan Gemoy,Croston SBA,0.0,0.332,0.8651,3,7,False
+2026-10-01,Bakso Bulan Gemoy,Croston SBA,0.0,0.332,0.8651,3,7,False
+2026-09-25,Teh Botol,Croston SBA,0.2776,0.5891,1.0894,5,8,False
+2026-09-26,Teh Botol,Croston SBA,0.2776,0.5891,1.0894,5,8,False
+2026-09-27,Teh Botol,Croston SBA,0.2776,0.5891,1.0894,5,8,False
+2026-09-28,Teh Botol,Croston SBA,0.2776,0.5891,1.0894,5,8,False
+2026-09-29,Teh Botol,Croston SBA,0.2776,0.5891,1.0894,5,8,False
+2026-09-30,Teh Botol,Croston SBA,0.2776,0.5891,1.0894,5,8,False
+2026-10-01,Teh Botol,Croston SBA,0.2776,0.5891,1.0894,5,8,False
+2026-09-25,Teh Hangat Tawar,Croston SBA,0.0462,0.3578,0.8581,3,7,False
+2026-09-26,Teh Hangat Tawar,Croston SBA,0.0462,0.3578,0.8581,3,7,False
+2026-09-27,Teh Hangat Tawar,Croston SBA,0.0462,0.3578,0.8581,3,7,False
+2026-09-28,Teh Hangat Tawar,Croston SBA,0.0462,0.3578,0.8581,3,7,False
+2026-09-29,Teh Hangat Tawar,Croston SBA,0.0462,0.3578,0.8581,3,7,False
+2026-09-30,Teh Hangat Tawar,Croston SBA,0.0462,0.3578,0.8581,3,7,False
+2026-10-01,Teh Hangat Tawar,Croston SBA,0.0462,0.3578,0.8581,3,7,False
+2026-09-25,Semangka Stik,Croston SBA,0.1164,0.4141,0.8922,3,7,False
+2026-09-26,Semangka Stik,Croston SBA,0.1164,0.4141,0.8922,3,7,False
+2026-09-27,Semangka Stik,Croston SBA,0.1164,0.4141,0.8922,3,7,False
+2026-09-28,Semangka Stik,Croston SBA,0.1164,0.4141,0.8922,3,7,False
+2026-09-29,Semangka Stik,Croston SBA,0.1164,0.4141,0.8922,3,7,False
+2026-09-30,Semangka Stik,Croston SBA,0.1164,0.4141,0.8922,3,7,False
+2026-10-01,Semangka Stik,Croston SBA,0.1164,0.4141,0.8922,3,7,False
+2026-09-25,Es Teh Tawar,Croston SBA,0.3444,0.6031,1.0186,5,8,False
+2026-09-26,Es Teh Tawar,Croston SBA,0.3444,0.6031,1.0186,5,8,False
+2026-09-27,Es Teh Tawar,Croston SBA,0.3444,0.6031,1.0186,5,8,False
+2026-09-28,Es Teh Tawar,Croston SBA,0.3444,0.6031,1.0186,5,8,False
+2026-09-29,Es Teh Tawar,Croston SBA,0.3444,0.6031,1.0186,5,8,False
+2026-09-30,Es Teh Tawar,Croston SBA,0.3444,0.6031,1.0186,5,8,False
+2026-10-01,Es Teh Tawar,Croston SBA,0.3444,0.6031,1.0186,5,8,False
+2026-09-25,Mie Spicy Barbeque,Croston SBA,0.1899,0.4457,0.8565,4,6,False
+2026-09-26,Mie Spicy Barbeque,Croston SBA,0.1899,0.4457,0.8565,4,6,False
+2026-09-27,Mie Spicy Barbeque,Croston SBA,0.1899,0.4457,0.8565,4,6,False
+2026-09-28,Mie Spicy Barbeque,Croston SBA,0.1899,0.4457,0.8565,4,6,False
+2026-09-29,Mie Spicy Barbeque,Croston SBA,0.1899,0.4457,0.8565,4,6,False
+2026-09-30,Mie Spicy Barbeque,Croston SBA,0.1899,0.4457,0.8565,4,6,False
+2026-10-01,Mie Spicy Barbeque,Croston SBA,0.1899,0.4457,0.8565,4,6,False
+2026-09-25,Chocolate Crispy,Croston SBA,0.1857,0.4219,0.8012,3,6,False
+2026-09-26,Chocolate Crispy,Croston SBA,0.1857,0.4219,0.8012,3,6,False
+2026-09-27,Chocolate Crispy,Croston SBA,0.1857,0.4219,0.8012,3,6,False
+2026-09-28,Chocolate Crispy,Croston SBA,0.1857,0.4219,0.8012,3,6,False
+2026-09-29,Chocolate Crispy,Croston SBA,0.1857,0.4219,0.8012,3,6,False
+2026-09-30,Chocolate Crispy,Croston SBA,0.1857,0.4219,0.8012,3,6,False
+2026-10-01,Chocolate Crispy,Croston SBA,0.1857,0.4219,0.8012,3,6,False
+2026-09-25,Mie Barbeque,Croston SBA,0.0735,0.2821,0.617,2,5,False
+2026-09-26,Mie Barbeque,Croston SBA,0.0735,0.2821,0.617,2,5,False
+2026-09-27,Mie Barbeque,Croston SBA,0.0735,0.2821,0.617,2,5,False
+2026-09-28,Mie Barbeque,Croston SBA,0.0735,0.2821,0.617,2,5,False
+2026-09-29,Mie Barbeque,Croston SBA,0.0735,0.2821,0.617,2,5,False
+2026-09-30,Mie Barbeque,Croston SBA,0.0735,0.2821,0.617,2,5,False
+2026-10-01,Mie Barbeque,Croston SBA,0.0735,0.2821,0.617,2,5,False
+2026-09-25,Mie Blackpepper,Croston SBA,0.1593,0.3623,0.6884,3,5,False
+2026-09-26,Mie Blackpepper,Croston SBA,0.1593,0.3623,0.6884,3,5,False
+2026-09-27,Mie Blackpepper,Croston SBA,0.1593,0.3623,0.6884,3,5,False
+2026-09-28,Mie Blackpepper,Croston SBA,0.1593,0.3623,0.6884,3,5,False
+2026-09-29,Mie Blackpepper,Croston SBA,0.1593,0.3623,0.6884,3,5,False
+2026-09-30,Mie Blackpepper,Croston SBA,0.1593,0.3623,0.6884,3,5,False
+2026-10-01,Mie Blackpepper,Croston SBA,0.1593,0.3623,0.6884,3,5,False
+2026-09-25,Fruizzy Grape,Croston SBA,0.0,0.1448,0.3773,2,3,False
+2026-09-26,Fruizzy Grape,Croston SBA,0.0,0.1448,0.3773,2,3,False
+2026-09-27,Fruizzy Grape,Croston SBA,0.0,0.1448,0.3773,2,3,False
+2026-09-28,Fruizzy Grape,Croston SBA,0.0,0.1448,0.3773,2,3,False
+2026-09-29,Fruizzy Grape,Croston SBA,0.0,0.1448,0.3773,2,3,False
+2026-09-30,Fruizzy Grape,Croston SBA,0.0,0.1448,0.3773,2,3,False
+2026-10-01,Fruizzy Grape,Croston SBA,0.0,0.1448,0.3773,2,3,False
+2026-09-25,Mochi Coklat,Croston SBA,0.1298,0.2521,0.4486,2,4,False
+2026-09-26,Mochi Coklat,Croston SBA,0.1298,0.2521,0.4486,2,4,False
+2026-09-27,Mochi Coklat,Croston SBA,0.1298,0.2521,0.4486,2,4,False
+2026-09-28,Mochi Coklat,Croston SBA,0.1298,0.2521,0.4486,2,4,False
+2026-09-29,Mochi Coklat,Croston SBA,0.1298,0.2521,0.4486,2,4,False
+2026-09-30,Mochi Coklat,Croston SBA,0.1298,0.2521,0.4486,2,4,False
+2026-10-01,Mochi Coklat,Croston SBA,0.1298,0.2521,0.4486,2,4,False
+2026-09-25,Sundae Strawberry,Croston SBA,0.0,0.1225,0.3193,1,3,False
+2026-09-26,Sundae Strawberry,Croston SBA,0.0,0.1225,0.3193,1,3,False
+2026-09-27,Sundae Strawberry,Croston SBA,0.0,0.1225,0.3193,1,3,False
+2026-09-28,Sundae Strawberry,Croston SBA,0.0,0.1225,0.3193,1,3,False
+2026-09-29,Sundae Strawberry,Croston SBA,0.0,0.1225,0.3193,1,3,False
+2026-09-30,Sundae Strawberry,Croston SBA,0.0,0.1225,0.3193,1,3,False
+2026-10-01,Sundae Strawberry,Croston SBA,0.0,0.1225,0.3193,1,3,False
+2026-09-25,Jeruk Stik,Croston SBA,0.0,0.1049,0.2733,1,2,False
+2026-09-26,Jeruk Stik,Croston SBA,0.0,0.1049,0.2733,1,2,False
+2026-09-27,Jeruk Stik,Croston SBA,0.0,0.1049,0.2733,1,2,False
+2026-09-28,Jeruk Stik,Croston SBA,0.0,0.1049,0.2733,1,2,False
+2026-09-29,Jeruk Stik,Croston SBA,0.0,0.1049,0.2733,1,2,False
+2026-09-30,Jeruk Stik,Croston SBA,0.0,0.1049,0.2733,1,2,False
+2026-10-01,Jeruk Stik,Croston SBA,0.0,0.1049,0.2733,1,2,False
+2026-09-25,Taro Crispy,Croston SBA,0.0002,0.1051,0.2735,1,2,False
+2026-09-26,Taro Crispy,Croston SBA,0.0002,0.1051,0.2735,1,2,False
+2026-09-27,Taro Crispy,Croston SBA,0.0002,0.1051,0.2735,1,2,False
+2026-09-28,Taro Crispy,Croston SBA,0.0002,0.1051,0.2735,1,2,False
+2026-09-29,Taro Crispy,Croston SBA,0.0002,0.1051,0.2735,1,2,False
+2026-09-30,Taro Crispy,Croston SBA,0.0002,0.1051,0.2735,1,2,False
+2026-10-01,Taro Crispy,Croston SBA,0.0002,0.1051,0.2735,1,2,False
+2026-09-25,Merapi Beranak,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-09-26,Merapi Beranak,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-09-27,Merapi Beranak,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-09-28,Merapi Beranak,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-09-29,Merapi Beranak,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-09-30,Merapi Beranak,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-10-01,Merapi Beranak,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-09-25,Air Putih,Croston SBA,0.1123,0.2172,0.3856,2,3,False
+2026-09-26,Air Putih,Croston SBA,0.1123,0.2172,0.3856,2,3,False
+2026-09-27,Air Putih,Croston SBA,0.1123,0.2172,0.3856,2,3,False
+2026-09-28,Air Putih,Croston SBA,0.1123,0.2172,0.3856,2,3,False
+2026-09-29,Air Putih,Croston SBA,0.1123,0.2172,0.3856,2,3,False
+2026-09-30,Air Putih,Croston SBA,0.1123,0.2172,0.3856,2,3,False
+2026-10-01,Air Putih,Croston SBA,0.1123,0.2172,0.3856,2,3,False
+2026-09-25,Mochi Vanila,Croston SBA,0.0454,0.1503,0.3187,2,3,False
+2026-09-26,Mochi Vanila,Croston SBA,0.0454,0.1503,0.3187,2,3,False
+2026-09-27,Mochi Vanila,Croston SBA,0.0454,0.1503,0.3187,2,3,False
+2026-09-28,Mochi Vanila,Croston SBA,0.0454,0.1503,0.3187,2,3,False
+2026-09-29,Mochi Vanila,Croston SBA,0.0454,0.1503,0.3187,2,3,False
+2026-09-30,Mochi Vanila,Croston SBA,0.0454,0.1503,0.3187,2,3,False
+2026-10-01,Mochi Vanila,Croston SBA,0.0454,0.1503,0.3187,2,3,False
+2026-09-25,Bingo Cone,Croston SBA,0.0003,0.1052,0.2736,1,2,False
+2026-09-26,Bingo Cone,Croston SBA,0.0003,0.1052,0.2736,1,2,False
+2026-09-27,Bingo Cone,Croston SBA,0.0003,0.1052,0.2736,1,2,False
+2026-09-28,Bingo Cone,Croston SBA,0.0003,0.1052,0.2736,1,2,False
+2026-09-29,Bingo Cone,Croston SBA,0.0003,0.1052,0.2736,1,2,False
+2026-09-30,Bingo Cone,Croston SBA,0.0003,0.1052,0.2736,1,2,False
+2026-10-01,Bingo Cone,Croston SBA,0.0003,0.1052,0.2736,1,2,False
+2026-09-25,Choco Melt,Croston SBA,0.0553,0.1602,0.3286,2,3,False
+2026-09-26,Choco Melt,Croston SBA,0.0553,0.1602,0.3286,2,3,False
+2026-09-27,Choco Melt,Croston SBA,0.0553,0.1602,0.3286,2,3,False
+2026-09-28,Choco Melt,Croston SBA,0.0553,0.1602,0.3286,2,3,False
+2026-09-29,Choco Melt,Croston SBA,0.0553,0.1602,0.3286,2,3,False
+2026-09-30,Choco Melt,Croston SBA,0.0553,0.1602,0.3286,2,3,False
+2026-10-01,Choco Melt,Croston SBA,0.0553,0.1602,0.3286,2,3,False
+2026-09-25,Crispy Balls,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-09-26,Crispy Balls,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-09-27,Crispy Balls,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-09-28,Crispy Balls,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-09-29,Crispy Balls,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-09-30,Crispy Balls,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-10-01,Crispy Balls,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-09-25,Bakso Beranak,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-09-26,Bakso Beranak,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-09-27,Bakso Beranak,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-09-28,Bakso Beranak,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-09-29,Bakso Beranak,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-09-30,Bakso Beranak,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-10-01,Bakso Beranak,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-09-25,Markisa Stik,Croston SBA,0.006,0.1109,0.2793,1,2,False
+2026-09-26,Markisa Stik,Croston SBA,0.006,0.1109,0.2793,1,2,False
+2026-09-27,Markisa Stik,Croston SBA,0.006,0.1109,0.2793,1,2,False
+2026-09-28,Markisa Stik,Croston SBA,0.006,0.1109,0.2793,1,2,False
+2026-09-29,Markisa Stik,Croston SBA,0.006,0.1109,0.2793,1,2,False
+2026-09-30,Markisa Stik,Croston SBA,0.006,0.1109,0.2793,1,2,False
+2026-10-01,Markisa Stik,Croston SBA,0.006,0.1109,0.2793,1,2,False
+2026-09-25,Ceker,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-09-26,Ceker,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-09-27,Ceker,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-09-28,Ceker,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-09-29,Ceker,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-09-30,Ceker,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-10-01,Ceker,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-09-25,Mie Teriyaki,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-09-26,Mie Teriyaki,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-09-27,Mie Teriyaki,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-09-28,Mie Teriyaki,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-09-29,Mie Teriyaki,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-09-30,Mie Teriyaki,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True
+2026-10-01,Mie Teriyaki,Inactive (>=180d Zero),0.0,0.0,0.0,0,0,True

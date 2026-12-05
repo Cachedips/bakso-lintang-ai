@@ -24,37 +24,37 @@
   "best_ml_model": "mlp",
   "best_ml_label": "MLPRegressor",
   "ensemble_weights": {
-    "sarimax": 0.5,
-    "ml": 0.5
+    "sarimax": 0.6,
+    "ml": 0.4
   },
   "summary_metrics": {
     "SARIMAX": {
-      "mae": 6.5956,
-      "rmse": 12.025,
-      "mape": 41.08
+      "mae": 6.0921,
+      "rmse": 10.8835,
+      "mape": 40.35
     },
     "RandomForestRegressor": {
-      "mae": 6.4113,
-      "rmse": 11.0642,
-      "mape": 41.22
+      "mae": 6.3947,
+      "rmse": 11.0369,
+      "mape": 41.05
     },
     "MLPRegressor": {
-      "mae": 6.1019,
-      "rmse": 10.9236,
-      "mape": 39.52
+      "mae": 6.1306,
+      "rmse": 10.9098,
+      "mape": 40.13
     },
     "Hybrid Ensemble": {
-      "mae": 6.2834,
-      "rmse": 11.3759,
-      "mape": 39.98
+      "mae": 6.0972,
+      "rmse": 10.8649,
+      "mape": 40.18
     }
   },
   "per_menu_metrics": {
     "Bakso Kecil": {
       "SARIMAX": {
-        "mae": 20.0056,
-        "rmse": 25.6235,
-        "mape": 31.95
+        "mae": 17.7066,
+        "rmse": 22.9642,
+        "mape": 30.2
       },
       "RandomForestRegressor": {
         "mae": 19.1438,
@@ -67,16 +67,16 @@
         "mape": 29.67
       },
       "Hybrid Ensemble": {
-        "mae": 18.5093,
-        "rmse": 24.0772,
-        "mape": 30.15
+        "mae": 17.6312,
+        "rmse": 22.9079,
+        "mape": 29.99
       }
     },
     "Bakso Isi Keju": {
       "SARIMAX": {
-        "mae": 4.1634,
-        "rmse": 5.3352,
-        "mape": 35.73
+        "mae": 4.1043,
+        "rmse": 5.3149,
+        "mape": 36.32
       },
       "RandomForestRegressor": {
         "mae": 4.5567,
@@ -89,16 +89,16 @@
         "mape": 35.76
       },
       "Hybrid Ensemble": {
-        "mae": 4.3793,
-        "rmse": 5.5454,
-        "mape": 35.66
+        "mae": 4.2819,
+        "rmse": 5.4557,
+        "mape": 35.91
       }
     },
     "Bakso Jamur": {
       "SARIMAX": {
-        "mae": 3.2664,
-        "rmse": 4.1003,
-        "mape": 44.26
+        "mae": 3.1055,
+        "rmse": 3.9921,
+        "mape": 45.92
       },
       "RandomForestRegressor": {
         "mae": 2.6009,
@@ -111,16 +111,16 @@
         "mape": 45.54
       },
       "Hybrid Ensemble": {
-        "mae": 3.1723,
-        "rmse": 3.9718,
-        "mape": 44.78
+        "mae": 3.1005,
+        "rmse": 3.9413,
+        "mape": 45.72
       }
     },
     "Bakso Urat Jumbo": {
       "SARIMAX": {
-        "mae": 3.2818,
-        "rmse": 3.7755,
-        "mape": 31.93
+        "mae": 3.3296,
+        "rmse": 3.8235,
+        "mape": 32.11
       },
       "RandomForestRegressor": {
         "mae": 3.4575,
@@ -133,31 +133,31 @@
         "mape": 32.48
       },
       "Hybrid Ensemble": {
-        "mae": 3.2232,
-        "rmse": 3.7134,
-        "mape": 32.06
+        "mae": 3.2583,
+        "rmse": 3.7504,
+        "mape": 32.09
       }
     },
     "Bakso Mercon Besar": {
       "SARIMAX": {
-        "mae": 2.2607,
-        "rmse": 2.6292,
-        "mape": 63.09
+        "mae": 2.2143,
+        "rmse": 2.4689,
+        "mape": 58.52
       },
       "RandomForestRegressor": {
-        "mae": 2.2975,
-        "rmse": 3.0178,
-        "mape": 59.4
+        "mae": 2.2143,
+        "rmse": 2.4689,
+        "mape": 58.52
       },
       "MLPRegressor": {
-        "mae": 2.071,
-        "rmse": 2.7571,
-        "mape": 55.27
+        "mae": 2.2143,
+        "rmse": 2.4689,
+        "mape": 58.52
       },
       "Hybrid Ensemble": {
-        "mae": 2.1331,
-        "rmse": 2.6504,
-        "mape": 58.59
+        "mae": 2.2143,
+        "rmse": 2.4689,
+        "mape": 58.52
       }
     }
   }
