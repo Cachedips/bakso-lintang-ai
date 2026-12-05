@@ -29,6 +29,51 @@ MODELS_PATH = APP_DIR / "models" / "sarimax_models.joblib"
 MENUS_CSV = DATA_DIR / "seed" / "menus.csv"
 FALLBACK_FORECAST_CSV = DATA_DIR / "forecast_7_days.csv"
 
+# Hari Libur Nasional Indonesia Tahun 2026 (sinkron dengan lintang-bakso/src/preprocessing.py)
+INDONESIA_HOLIDAYS_2026 = frozenset({
+    "2026-01-01",  # Tahun Baru 2026
+    "2026-01-16",  # Isra Mikraj
+    "2026-02-17",  # Tahun Baru Imlek 2577
+    "2026-03-19",  # Hari Suci Nyepi
+    "2026-03-21",  # Idulfitri 1447H Hari 1
+    "2026-03-22",  # Idulfitri 1447H Hari 2
+    "2026-04-03",  # Wafat Yesus Kristus
+    "2026-04-05",  # Paskah
+    "2026-05-01",  # Hari Buruh Internasional
+    "2026-05-14",  # Kenaikan Yesus Kristus
+    "2026-05-27",  # Iduladha 1447H
+    "2026-05-31",  # Waisak 2570 BE
+    "2026-06-01",  # Hari Lahir Pancasila
+    "2026-06-16",  # 1 Muharam 1448H
+    "2026-08-17",  # Kemerdekaan RI
+    "2026-08-25",  # Maulid Nabi Muhammad SAW
+    "2026-12-25",  # Hari Raya Natal
+})
+
+# V2: 6 dummy hari (drop_first -> Friday sebagai referensi) + is_holiday, tanpa is_weekend & is_open
+EXOG_FEATURE_COLUMNS_V2: list[str] = [
+    "day_Monday",
+    "day_Saturday",
+    "day_Sunday",
+    "day_Thursday",
+    "day_Tuesday",
+    "day_Wednesday",
+    "is_holiday",
+]
+
+
+def build_exog_matrix(dates: pd.DatetimeIndex) -> pd.DataFrame:
+    """Membentuk matriks fitur eksogen SARIMAX V2 (identik dengan lintang-bakso/src/preprocessing.py)."""
+    idx = pd.DatetimeIndex(dates)
+    exog_df = pd.DataFrame(index=idx)
+    exog_df["is_holiday"] = idx.strftime("%Y-%m-%d").isin(INDONESIA_HOLIDAYS_2026).astype(int)
+
+    day_names = idx.day_name()
+    for d in ["Monday", "Saturday", "Sunday", "Thursday", "Tuesday", "Wednesday"]:
+        exog_df[f"day_{d}"] = (day_names == d).astype(int)
+
+    return exog_df[EXOG_FEATURE_COLUMNS_V2]
+
 
 def _load_menu_metadata(menus_csv: Path = MENUS_CSV) -> dict[str, dict[str, str]]:
     """Memuat pemetaan nama menu -> {menu_id, menu_code} dari menus.csv."""
@@ -61,13 +106,21 @@ def _predict_from_models(
     forecast_dates: list[date],
     menu_meta: dict[str, dict[str, str]],
 ) -> list[MenuForecastItem]:
+    exog_future = build_exog_matrix(pd.DatetimeIndex(forecast_dates))
     items: list[MenuForecastItem] = []
     for item_name, entry in bundle.items():
         fitted = entry["fitted_results"]
         model_used = str(entry.get("preferred_model", "SARIMA"))
         avg_price = float(entry.get("avg_unit_price", 0.0) or 0.0)
 
-        forecast_res = fitted.get_forecast(steps=horizon)
+        exog_names = entry.get("exog_columns") or getattr(
+            getattr(fitted, "model", None), "exog_names", None
+        )
+        if exog_names:
+            exog_for_model = exog_future[list(exog_names)]
+            forecast_res = fitted.get_forecast(steps=horizon, exog=exog_for_model)
+        else:
+            forecast_res = fitted.get_forecast(steps=horizon)
         mean_fc = np.clip(np.asarray(forecast_res.predicted_mean, dtype=float), 0.0, None)
         conf_int = forecast_res.conf_int(alpha=0.05)
         ci_low = np.clip(np.asarray(conf_int.iloc[:, 0], dtype=float), 0.0, None)

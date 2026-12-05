@@ -9,6 +9,8 @@ import joblib
 import pandas as pd
 from statsmodels.tsa.statespace.sarimax import SARIMAX
 
+from app.forecast_service import EXOG_FEATURE_COLUMNS_V2, build_exog_matrix
+
 DATA_DIR = Path(__file__).resolve().parent.parent / "app" / "data"
 MODELS_DIR = Path(__file__).resolve().parent.parent / "app" / "models"
 
@@ -37,30 +39,40 @@ def train_and_save_models(
         if sub.empty:
             continue
         series = sub.set_index("date")["qty_net"].asfreq("D").fillna(0.0)
+        exog = build_exog_matrix(series.index)
         total_qty = float(sub["qty_net"].sum()) if "qty_net" in sub.columns else 0.0
         total_sales = float(sub["net_sales"].sum()) if "net_sales" in sub.columns else 0.0
         avg_unit_price = round(total_sales / total_qty, 2) if total_qty > 0 else 0.0
-        order = ast.literal_eval(str(p_row["sarima_order"]))
-        seasonal_order = ast.literal_eval(str(p_row["sarima_seasonal"]))
+        order_raw = p_row.get("sarimax_order")
+        seasonal_raw = p_row.get("sarimax_seasonal")
+        if pd.isna(order_raw) or str(order_raw).strip() in {"", "N/A"}:
+            order_raw = p_row["sarima_order"]
+            seasonal_raw = p_row["sarima_seasonal"]
+        order = ast.literal_eval(str(order_raw))
+        seasonal_order = ast.literal_eval(str(seasonal_raw))
+        trend = "c" if (order[1] == 0 and seasonal_order[1] == 0) else "n"
 
         model = SARIMAX(
             endog=series,
+            exog=exog,
             order=order,
             seasonal_order=seasonal_order,
+            trend=trend,
             enforce_stationarity=False,
             enforce_invertibility=False,
         )
-        fitted = model.fit(disp=False, maxiter=100)
+        fitted = model.fit(disp=False, maxiter=200)
         bundle[item_name] = {
             "fitted_results": fitted,
             "order": order,
             "seasonal_order": seasonal_order,
-            "preferred_model": str(p_row.get("preferred_model", "SARIMA")),
+            "preferred_model": "SARIMAX",
+            "exog_columns": list(EXOG_FEATURE_COLUMNS_V2),
             "avg_unit_price": avg_unit_price,
             "last_history_date": series.index.max().strftime("%Y-%m-%d"),
             "history_start_date": series.index.min().strftime("%Y-%m-%d"),
         }
-        print(f"Trained {item_name}: order={order}, seasonal={seasonal_order}")
+        print(f"Trained {item_name}: order={order}, seasonal={seasonal_order}, exog={EXOG_FEATURE_COLUMNS_V2}")
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     joblib.dump(bundle, output_path)
