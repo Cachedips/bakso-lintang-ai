@@ -1,6 +1,7 @@
 """Layanan Data Science Forecasting H+1 s/d H+7 menggunakan model SARIMA/SARIMAX Safira."""
 from __future__ import annotations
 
+import json
 import logging
 from collections import defaultdict
 from datetime import date, timedelta
@@ -26,6 +27,8 @@ logger = logging.getLogger(__name__)
 APP_DIR = Path(__file__).resolve().parent
 DATA_DIR = APP_DIR / "data"
 MODELS_PATH = APP_DIR / "models" / "sarimax_models.joblib"
+ENSEMBLE_MODELS_PATH = APP_DIR / "models" / "ai_ensemble_models.joblib"
+MODEL_COMPARISON_PATH = APP_DIR / "models" / "model_comparison.json"
 MENUS_CSV = DATA_DIR / "seed" / "menus.csv"
 FALLBACK_FORECAST_CSV = DATA_DIR / "forecast_7_days.csv"
 
@@ -75,6 +78,52 @@ def build_exog_matrix(dates: pd.DatetimeIndex) -> pd.DataFrame:
     return exog_df[EXOG_FEATURE_COLUMNS_V2]
 
 
+LAG_FEATURE_COLUMNS: list[str] = ["lag_1", "lag_7", "rolling_mean_7"]
+ENSEMBLE_FEATURE_COLUMNS: list[str] = EXOG_FEATURE_COLUMNS_V2 + LAG_FEATURE_COLUMNS
+
+
+def build_ml_features_for_series(series: pd.Series) -> tuple[pd.DataFrame, pd.Series]:
+    """Membentuk matriks fitur kalender V2 (tanpa is_weekend) + fitur lag untuk ML/DL."""
+    s = series.astype(float)
+    exog = build_exog_matrix(pd.DatetimeIndex(s.index))
+    features = exog.copy()
+    features["lag_1"] = s.shift(1)
+    features["lag_7"] = s.shift(7)
+    features["rolling_mean_7"] = s.shift(1).rolling(window=7, min_periods=1).mean()
+
+    valid_mask = features.notna().all(axis=1) & s.notna()
+    return features.loc[valid_mask, ENSEMBLE_FEATURE_COLUMNS], s.loc[valid_mask]
+
+
+def forecast_ml_recursive(
+    model: Any,
+    history: list[float],
+    forecast_dates: list[date],
+) -> np.ndarray:
+    """Melakukan prediksi rekursif multi-horizon menggunakan fitur kalender V2 + lag."""
+    exog_future = build_exog_matrix(pd.DatetimeIndex(forecast_dates))
+    buf = [float(v) for v in history]
+    preds: list[float] = []
+
+    for idx in range(len(forecast_dates)):
+        lag_1 = buf[-1] if len(buf) >= 1 else 0.0
+        lag_7 = buf[-7] if len(buf) >= 7 else lag_1
+        rolling_mean_7 = float(np.mean(buf[-7:])) if buf else 0.0
+
+        row = {
+            **exog_future.iloc[idx].to_dict(),
+            "lag_1": lag_1,
+            "lag_7": lag_7,
+            "rolling_mean_7": rolling_mean_7,
+        }
+        x_step = pd.DataFrame([row], columns=ENSEMBLE_FEATURE_COLUMNS)
+        pred = max(0.0, float(model.predict(x_step)[0]))
+        preds.append(pred)
+        buf.append(pred)
+
+    return np.asarray(preds, dtype=float)
+
+
 def _load_menu_metadata(menus_csv: Path = MENUS_CSV) -> dict[str, dict[str, str]]:
     """Memuat pemetaan nama menu -> {menu_id, menu_code} dari menus.csv."""
     if not menus_csv.exists():
@@ -99,14 +148,48 @@ def load_sarimax_bundle(models_path: Path = MODELS_PATH) -> dict[str, dict[str, 
     return joblib.load(models_path)
 
 
+def load_ensemble_bundle(
+    ensemble_path: Path = ENSEMBLE_MODELS_PATH,
+    comparison_path: Path = MODEL_COMPARISON_PATH,
+) -> Optional[dict[str, Any]]:
+    """Memuat bundle model ML/DL & bobot ensemble; mengembalikan None jika belum tersedia."""
+    if not ensemble_path.exists():
+        return None
+    try:
+        ens_bundle: dict[str, Any] = joblib.load(ensemble_path)
+    except Exception as exc:
+        logger.warning("Gagal memuat ai_ensemble_models.joblib (%s), fallback ke SARIMAX murni.", exc)
+        return None
+
+    if comparison_path.exists():
+        try:
+            comp = json.loads(comparison_path.read_text(encoding="utf-8"))
+            weights = comp.get("ensemble_weights", {})
+            if "sarimax" in weights and "ml" in weights:
+                ens_bundle["sarimax_weight"] = float(weights["sarimax"])
+                ens_bundle["ml_weight"] = float(weights["ml"])
+            if comp.get("best_ml_model"):
+                ens_bundle["best_ml_model"] = str(comp["best_ml_model"])
+        except Exception as exc:
+            logger.debug("Gagal membaca model_comparison.json (%s); memakai bobot dari joblib.", exc)
+
+    return ens_bundle
+
+
 def _predict_from_models(
     bundle: dict[str, dict[str, Any]],
     *,
     horizon: int,
     forecast_dates: list[date],
     menu_meta: dict[str, dict[str, str]],
+    ensemble_bundle: Optional[dict[str, Any]] = None,
 ) -> list[MenuForecastItem]:
     exog_future = build_exog_matrix(pd.DatetimeIndex(forecast_dates))
+    ens_models = (ensemble_bundle or {}).get("models", {})
+    default_best_ml = str((ensemble_bundle or {}).get("best_ml_model", "random_forest"))
+    w_sarimax = float((ensemble_bundle or {}).get("sarimax_weight", 0.7))
+    w_ml = float((ensemble_bundle or {}).get("ml_weight", 0.3))
+
     items: list[MenuForecastItem] = []
     for item_name, entry in bundle.items():
         fitted = entry["fitted_results"]
@@ -121,7 +204,22 @@ def _predict_from_models(
             forecast_res = fitted.get_forecast(steps=horizon, exog=exog_for_model)
         else:
             forecast_res = fitted.get_forecast(steps=horizon)
-        mean_fc = np.clip(np.asarray(forecast_res.predicted_mean, dtype=float), 0.0, None)
+        sarimax_mean = np.clip(np.asarray(forecast_res.predicted_mean, dtype=float), 0.0, None)
+
+        ens_entry = ens_models.get(item_name) if isinstance(ens_models, dict) else None
+        if ens_entry:
+            best_key = str(ens_entry.get("best_ml_model", default_best_ml))
+            ml_model = ens_entry.get(best_key)
+            history_tail = ens_entry.get("history_tail", [])
+            if ml_model is not None and history_tail:
+                ml_mean = forecast_ml_recursive(ml_model, history_tail, forecast_dates)
+                mean_fc = np.clip(w_sarimax * sarimax_mean + w_ml * ml_mean, 0.0, None)
+                model_used = "Hybrid-Ensemble"
+            else:
+                mean_fc = sarimax_mean
+        else:
+            mean_fc = sarimax_mean
+
         conf_int = forecast_res.conf_int(alpha=0.05)
         ci_low = np.clip(np.asarray(conf_int.iloc[:, 0], dtype=float), 0.0, None)
         ci_high = np.clip(np.asarray(conf_int.iloc[:, 1], dtype=float), 0.0, None)
@@ -198,15 +296,19 @@ def predict_sales(
     forecast_dates = [base_start + timedelta(days=i) for i in range(horizon)]
     menu_meta = _load_menu_metadata()
 
-    model_version = "SARIMA"
+    model_version = "SARIMAX"
     try:
         bundle = load_sarimax_bundle(models_path)
+        ensemble_bundle = load_ensemble_bundle()
         menu_forecasts = _predict_from_models(
             bundle,
             horizon=horizon,
             forecast_dates=forecast_dates,
             menu_meta=menu_meta,
+            ensemble_bundle=ensemble_bundle,
         )
+        if ensemble_bundle is not None and any(m.model_used == "Hybrid-Ensemble" for m in menu_forecasts):
+            model_version = "Hybrid-Ensemble"
     except Exception as exc:
         logger.warning("Gagal memuat model joblib (%s), mencoba fallback CSV.", exc)
         menu_forecasts = _predict_from_csv_fallback(

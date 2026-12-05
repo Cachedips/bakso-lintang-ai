@@ -30,3 +30,18 @@ Layanan ini menyelesaikan ketiganya melalui tiga modul AI:
                      ▼
           [Simpan ke Supabase DB]
    (Jika API Error/Limit -> Fallback Cache 24 Jam: status_data = "Offline Data")
+
+<!-- MODEL_EVAL_START -->
+## 3. Evaluasi & Perbandingan Model Prediksi (Hybrid Ensemble)
+
+Evaluasi dilakukan secara adil pada holdout **14 hari terakhir** untuk seluruh menu aktif menggunakan fitur kalender V2 (tanpa `is_weekend`): `day_Monday, day_Saturday, day_Sunday, day_Thursday, day_Tuesday, day_Wednesday, is_holiday` + fitur lag (`lag_1`, `lag_7`, `rolling_mean_7`).
+
+| Pendekatan Model | MAE | RMSE | MAPE (%) |
+|---|---:|---:|---:|
+| **SARIMAX (Baseline DS)** | 6.5956 | 12.0250 | 41.08% |
+| **RandomForestRegressor (ML)** | 6.4113 | 11.0642 | 41.22% |
+| **MLPRegressor (Neural Network)** | 6.1019 | 10.9236 | 39.52% |
+| **Hybrid Ensemble (50% SARIMAX + 50% MLPRegressor)** | **6.2834** | **11.3759** | **39.98%** |
+
+> Catatan: MAPE dihitung pada hari dengan permintaan aktual > 0 porsi.
+<!-- MODEL_EVAL_END -->
