@@ -25,11 +25,19 @@ logger = logging.getLogger(__name__)
 
 def _summarize_forecast(forecast_input: SalesForecastInput) -> dict[str, Any]:
     days = forecast_input.forecast
+    if not days:
+        return {
+            "status": "Data proyeksi penjualan kosong",
+            "total_prediksi_penjualan_rp": 0,
+            "rata_rata_harian_rp": 0,
+            "hari_puncak": None,
+            "total_prediksi_porsi": 0,
+        }
     total_rp = sum(d.prediksi_penjualan_rp for d in days)
     avg_rp = total_rp / len(days)
     peak_day = max(days, key=lambda d: d.prediksi_penjualan_rp)
     total_porsi = sum(d.prediksi_porsi for d in days if d.prediksi_porsi is not None)
-
+    
     return {
         "jumlah_hari": len(days),
         "rentang_tanggal": f"{days[0].tanggal} s/d {days[-1].tanggal}",
